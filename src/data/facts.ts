@@ -82,7 +82,16 @@ export const DEPLOYED_CROPS: { name: string; icon: CropIcon }[] = [
   // { name: "Avocado", icon: "avocado" },
 ];
 
-export const STATUS_AS_OF = "November 2026";
+/** Field results from client pilots. Precision of flagging trees at risk of
+ *  loss, first field season; lead time is how far ahead of clearly visible
+ *  symptoms the flag came. Attribute to "our tools" or "Siren", not to one
+ *  product. */
+export const FIELD = {
+  precision: "89%",
+  leadTime: "up to two years",
+};
+
+export const STATUS_AS_OF = "December 2026";
 
 export const LEGAL = {
   name: "Siren - Agricultura e Tecnologia, Lda",

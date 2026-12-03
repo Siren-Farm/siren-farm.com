@@ -4,20 +4,16 @@ const stages = [
   {
     tag: "Research farm · our land",
     title: "Agriculture that trains",
-    body: "Our own land in Tondela, where tools and sensors get tried before anyone else has to live with them. Once licensed, its outdoor medical cannabis crop funds the science and produces records no one can buy.",
+    body: "Our own land in Tondela, where tools and sensors get tried before anyone else has to live with them. Every season there produces records no one can buy.",
   },
   {
     tag: "Platform · running since October 2026",
     title: "Intelligence that scales",
-    body: "The same tools, pointed at other growers' crops: farm records, irrigation intelligence and disease caught early. It started with our first client pilot.",
+    body: "The same tools, pointed at other growers' crops: farm records, irrigation intelligence and disease caught early. Now field validated on client farms across Europe.",
   },
 ];
 
 const links = [
-  {
-    name: "Cash",
-    body: "Once the licence comes through, what the farm sells pays the engineers.",
-  },
   {
     name: "Data",
     body: "Every season on our own land adds labelled records nobody can sell us.",
@@ -161,7 +157,7 @@ const links = [
     padding: 0;
     list-style: none;
     display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
+    grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: clamp(18px, 2vw, 30px);
   }
   .links-grid h4 {
@@ -187,11 +183,6 @@ const links = [
       transform: rotate(90deg);
       padding: 4px 0;
     }
-    .links-grid {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
-  }
-  @media (max-width: 560px) {
     .links-grid {
       grid-template-columns: 1fr;
     }

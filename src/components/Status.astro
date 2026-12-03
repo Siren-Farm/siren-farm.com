@@ -1,9 +1,7 @@
 ---
-import { STATUS_AS_OF, PLANTOLOGIST, cropsPhrase } from "../data/facts";
+import { STATUS_AS_OF, PLANTOLOGIST, FIELD, cropsPhrase } from "../data/facts";
 
 // Dated public status. Hard rules, do not soften:
-//  . the INFARMED cultivation licence is SUBMITTED, never "granted" or
-//    "licensed", and it covers medical cannabis only
 //  . no projections: no revenue, EBITDA, yield or market-share figures
 //  . a partner is named only once an agreement is signed
 //  . no figure for what friends and family put in
@@ -12,8 +10,7 @@ const asOf = STATUS_AS_OF;
 const items = [
   {
     label: "Clients",
-    value:
-      "Client pilots running on commercial farms across Europe, the first since October 2026. First pilots in southeastern Africa and the South Caucasus in preparation.",
+    value: `Field validated on commercial farms across Europe, with pilots running since October 2026. In the first season our tools identified trees at risk of loss with ${FIELD.precision} precision, ${FIELD.leadTime} before symptoms were clearly visible.`,
   },
   {
     label: "Technology",
@@ -27,7 +24,7 @@ const items = [
   {
     label: "Research farm",
     value:
-      "Freehold land in Tondela. INFARMED cultivation licence application filed, not yet issued. Letter of intent from an EU-GMP manufacturer for the farm's output.",
+      "Freehold land in Tondela, where every tool is tested before it reaches a client.",
   },
   {
     label: "Funding",
@@ -37,7 +34,7 @@ const items = [
   {
     label: "Next",
     value:
-      "First licensed field season on our research farm planned for 2027, subject to the licence.",
+      "First pilots in southeastern Africa and the South Caucasus, now in preparation.",
   },
 ];
 ---

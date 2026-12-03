@@ -1,20 +1,24 @@
 ---
-import { PLANTOLOGIST } from "../data/facts";
+import { PLANTOLOGIST, FIELD } from "../data/facts";
 
-// Three short proof points between the hero and the pillars. Big value,
+// Four short proof points between the hero and the pillars. Big value,
 // small label. Text only, matching Status and Measure: no icons, no logos.
 const items = [
   {
-    value: "Pilots across Europe",
-    label: "running now, with southeastern Africa and the South Caucasus in preparation",
+    value: "Field validated",
+    label: "on client farms across Europe, with southeastern Africa and the South Caucasus in preparation",
+  },
+  {
+    value: `${FIELD.precision} precision`,
+    label: "identifying trees at risk of loss in our first field season",
+  },
+  {
+    value: "Up to 2 years",
+    label: "of warning before symptoms are clearly visible",
   },
   {
     value: `${PLANTOLOGIST.crops} crops`,
     label: "Plantologist and Pluvora, trained on the same set",
-  },
-  {
-    value: PLANTOLOGIST.top1,
-    label: `Plantologist top-1 across ${PLANTOLOGIST.diseaseClasses} disease classes, ${PLANTOLOGIST.measuredOn}`,
   },
 ];
 ---
@@ -41,7 +45,7 @@ const items = [
     padding: clamp(24px, 2.6vw, 36px) 0;
     list-style: none;
     display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-columns: repeat(4, minmax(0, 1fr));
     gap: clamp(18px, 2vw, 32px);
     border-top: 1px solid rgba(240, 207, 135, 0.28);
     border-bottom: 1px solid rgba(240, 207, 135, 0.28);
