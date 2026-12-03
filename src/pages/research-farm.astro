@@ -3,14 +3,12 @@ import Layout from "../layouts/Layout.astro";
 import Nav from "../components/Nav.astro";
 import SayHi from "../components/SayHi.astro";
 import Footer from "../components/Footer.astro";
-import { PLANTOLOGIST } from "../data/facts";
+import { FIELD } from "../data/facts";
 
 // One source of truth: the same array renders the page and the FAQPage
 // structured data, so search results can never drift from the copy.
 //
 // Accuracy rules for this file, do not soften:
-//  . the INFARMED licence is applied for, never held, and it covers medical
-//    cannabis only. Nothing else we grow or build needs it.
 //  . no revenue or yield projections
 //
 // Answers are written as prose. Bullets are only for content that is
@@ -24,34 +22,13 @@ type Faq = {
 
 const faqs: Faq[] = [
   {
-    q: "Why cannabis?",
+    q: "Why does a technology company own a farm?",
     intro: [
-      "Because it is three things at once: a real medical need, a crop valuable enough to pay for serious instrumentation, and an unusually good plant to learn on.",
-      "The need is not abstract. Portugal ships out far more medical cannabis than it makes available to its own patients, on our reading of the export and dispensing figures around 647 times more. The economics matter too, because sequencing and sensing never pencil out on a commodity crop and they do on this one. And the plant itself is generous with data. We grow from seed and track every plant individually, so genetics and season can be read side by side, and it gives dozens of measurable cannabinoid and terpene readouts. Pharmaceutical-grade cultivation legally requires the per-plant record that every other agricultural-AI company has to ask a farmer for.",
-    ],
-    close: [
-      "There is also the matter of how long we have been at this together. Genomic work places cannabis among the first plants we ever domesticated, in East Asia in the early Neolithic, roughly twelve thousand years ago. It is close to the beginning of agriculture itself, not long after we domesticated the dog.",
-      "It never really left. Hemp rope and sailcloth were so ordinary for so long that the word canvas descends from cannabis. Herodotus described Scythians throwing it on hot stones, and in 2019 archaeologists found the braziers in a Pamir burial ground, with residue that matched. It appears in the oldest Chinese pharmacopoeia. Then in 1961 a UN convention placed it in the most restricted schedule available, and most of the gathering stopped. The UN reversed that particular classification in 2020.",
-      "Sixty years of that is why a plant this old is still so thinly characterised, and why there is still so much left in it to find. Cannabis is not incidental to Siren, and it is not all of Siren. It is the right crop for our research farm.",
-    ],
-  },
-  {
-    q: "Why outdoors, when almost all medical cannabis is grown indoors?",
-    intro: [
-      "Because you cannot learn a climate in a sealed room.",
-      "Indoor cultivation exists to remove variance, and that variance is exactly what we are trying to model. Outdoors is also far lower-carbon and lower-cost: one crop a year, March to October, under the sun rather than under lights.",
-      "It is harder. Weather is not a parameter we control, and a bad season is a real season. That is precisely why the data is worth having.",
-    ],
-  },
-  {
-    q: "So is Siren a farm or a technology company?",
-    intro: [
-      "A technology company that happens to own a farm, and uses it hard.",
-      "The platform has been running on clients' farms across Europe since October 2026. The farm in Tondela is where everything gets tried first, at our own risk, before it reaches anyone else's crop. Once the licence comes through it will also grow something valuable enough to fund the engineering.",
-      "Four things tie the two together.",
+      "Because a tool that has never been wrong on your own land will be wrong on someone else's.",
+      `The platform has been running on clients' farms across Europe since October 2026 and is now field validated. In the first season it identified trees at risk of loss with ${FIELD.precision} precision, ${FIELD.leadTime} before symptoms were clearly visible. The farm in Tondela is where every tool gets tried first, at our own risk, before it reaches anyone else's crop.`,
+      "Three things tie the two together.",
     ],
     bullets: [
-      "Cash. Once licensed, crop revenue funds engineering.",
       "Data. Every season adds labelled records that cannot be bought.",
       "Model training. Our land and our clients' farms are the ground truth.",
       "Hardware testing. Sensors run on our own land first.",
@@ -62,16 +39,8 @@ const faqs: Faq[] = [
     q: "Why Tondela?",
     intro: [
       "Partly because it is home, and because the land was securable. We own it freehold, which means we can run an experiment that costs a season without asking anyone's permission.",
-      "And partly because the Dão is a serious growing region. Granite soils, shelter from the Caramulo and Estrela ranges, and a wide swing between day and night temperature are what made it one of Portugal's great wine regions. For a plant whose value sits in its volatile chemistry, that swing is not a romantic detail.",
+      "And partly because the Dão is a serious growing region. Granite soils, shelter from the Caramulo and Estrela ranges, and a wide swing between day and night temperature made it one of Portugal's great wine regions. That makes it a demanding place to test anything meant for real farms.",
       "It also means the jobs and the spending land in a part of Portugal that needs them.",
-    ],
-  },
-  {
-    q: "Is Siren licensed?",
-    intro: [
-      `For almost everything we do, there is nothing to license. Portugal does not require permission to farm, and none of our tools need it either. Plantologist and Pluvora are trained on ${PLANTOLOGIST.crops} crops and run today on our own land and on a client's, with no authorisation involved.`,
-      "The licence we are pursuing is narrow and specific: an INFARMED authorisation to cultivate cannabis for medical use, on our research farm. It covers that one crop, on that one piece of land, and nothing else. The application has been filed. It has not been issued, and we will not call ourselves licensed until it is.",
-      "Nothing else waits on it.",
     ],
   },
 ];
@@ -92,7 +61,7 @@ const schema = {
 
 <Layout
   title='Research farm | Siren'
-  description="Why Siren's research farm grows medical cannabis outdoors in the Dão, what it is for, and where the licence stands."
+  description="Why Siren owns a research farm in Tondela, in the Dão, and what it is for."
   theme='cream'
   schema={schema}
 >
@@ -103,9 +72,8 @@ const schema = {
       <p class='why-eyebrow'>Questions we actually get asked</p>
       <h1>Our research farm</h1>
       <p class='why-lede'>
-        Why cannabis, why outdoors, why Tondela. The short version: the crop
-        pays for the science, teaches our models, and is needed by patients in
-        the country that grows it.
+        Why we own a farm, and why Tondela. The short version: everything we
+        build is tried on our own land before it reaches yours.
       </p>
     </header>
 

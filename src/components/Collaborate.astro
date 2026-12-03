@@ -17,13 +17,7 @@ const audiences = [
   {
     title: "Investors",
     paragraphs: [
-      "We are building the intelligence layer for high-value crops, with client pilots running across Europe and our own land to test on. Write to us for the deck.",
-    ],
-  },
-  {
-    title: "Pharmaceutical buyers",
-    paragraphs: [
-      "Once our INFARMED licence is issued, our research farm will grow outdoor medical cannabis flower to EU-GACP, aiming at EU-GMP compatibility through controlled post-harvest curing. Talk to us about supply.",
+      "We are building the intelligence layer for high-value crops, field validated on client farms across Europe, with our own land to test on. Write to us for the deck.",
     ],
   },
 ];
@@ -82,11 +76,11 @@ const audiences = [
   #collab-grid {
     margin-top: clamp(36px, 4vw, 60px);
     display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: clamp(20px, 2.2vw, 32px);
     align-items: stretch;
   }
-  @media (max-width: 860px) {
+  @media (max-width: 1000px) {
     #collab-grid {
       grid-template-columns: 1fr;
     }

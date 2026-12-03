@@ -43,5 +43,5 @@ file.
 
 Page copy lives in the component that renders it, usually as an array at the
 top of the `.astro` file. Several components carry comments recording wording
-that must not change without checking, for example how the INFARMED cultivation
-licence is described. Read those comments before editing the copy around them.
+that must not change without checking, for example how accuracy figures are
+qualified. Read those comments before editing the copy around them.
