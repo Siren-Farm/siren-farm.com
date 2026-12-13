@@ -5,9 +5,11 @@ import { LEGAL, PLANTOLOGIST } from "../data/facts";
 interface Props {
   title?: string;
   description?: string;
-  theme?: "green" | "cream";
-  /** Color Safari paints behind the iOS status bar. Override it to blend
-   *  with whatever sits at the top of the page, e.g. the hero photo. */
+  /** The ground of the page's first band: deep (forest-900), forest
+   *  (forest-700) or cream (cream-100). Sets the iOS status-bar colour. */
+  theme?: "deep" | "forest" | "cream";
+  /** Color Safari paints behind the iOS status bar. Defaults to the ground
+   *  of `theme`; override only if the top of the page differs. */
   themeColor?: string;
   /** Social-card image, relative to the site root. */
   ogImage?: string;
@@ -18,8 +20,8 @@ interface Props {
 const {
   title = "Siren | Agricultural intelligence, grown in the Dão",
   description = `Siren flags trees at risk up to two years before symptoms are clearly visible, and tells growers when acting is worth it. Field validated on client farms across Europe, trained on ${PLANTOLOGIST.crops} crops.`,
-  theme = "green",
-  themeColor = theme === "cream" ? "#f5f5e1" : "#2f6357",
+  theme = "deep",
+  themeColor = { deep: "#1f3f37", forest: "#2b5245", cream: "#f5efe2" }[theme],
   ogImage = "/og-cover.png",
   schema,
 } = Astro.props;
@@ -108,9 +110,7 @@ const organization = {
        must find the blending themeColor there, not the solid page green -->
   <body>
     <a class='skip-link' href='#main'>Skip to content</a>
-    <div
-      class={`relative min-h-screen ${theme === "cream" ? "bg-rum-swizzle" : "bg-stromboli"}`}
-    >
+    <div class='relative min-h-screen' data-theme={theme}>
       <slot />
     </div>
   </body>
@@ -119,7 +119,13 @@ const organization = {
 <style is:global>
   html,
   body {
+    margin: 0;
     font-family: var(--font-sans);
+    font-weight: 400;
+    font-size: 17px;
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
     overflow-x: hidden;
   }
 
@@ -130,16 +136,27 @@ const organization = {
     font-family: var(--font-display);
     font-weight: 400;
   }
+  /* nothing is bold for emphasis; emphasis is colour */
+  b,
+  strong {
+    font-weight: inherit;
+    color: var(--accent);
+  }
+  em,
+  i {
+    font-style: normal;
+  }
 
   /* keyboard users land here first; invisible until focused */
   .skip-link {
     position: absolute;
     left: -9999px;
     z-index: 100;
-    padding: 12px 20px;
+    padding: 12px 24px;
     border-radius: 999px;
-    background: var(--color-rum-swizzle);
-    color: var(--color-te-papa-green);
+    background: var(--color-gold-300);
+    color: var(--color-forest-900);
+    font-weight: 600;
     font-size: 16px;
   }
   .skip-link:focus {
@@ -148,10 +165,10 @@ const organization = {
     transform: translateX(-50%);
   }
 
+  /* 2px ring, 2px offset: gold on green grounds, forest-900 on cream */
   :focus-visible {
-    outline: 2px solid var(--color-saffron-mango);
-    outline-offset: 3px;
-    border-radius: 4px;
+    outline: 2px solid var(--focus, #f0cf87);
+    outline-offset: 2px;
   }
 
   @media (prefers-reduced-motion: reduce) {

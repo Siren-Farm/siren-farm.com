@@ -1,5 +1,7 @@
 ---
 import Layout from "../layouts/Layout.astro";
+import Section from "../components/Section.astro";
+import SectionHead from "../components/SectionHead.astro";
 import Nav from "../components/Nav.astro";
 import SayHi from "../components/SayHi.astro";
 import Footer from "../components/Footer.astro";
@@ -85,47 +87,68 @@ const audiences = [
 ];
 ---
 
+<!-- grounds: forest (page head and the products), cream (long reading:
+     what we solve), forest (crop coverage, evidence), cream (who it's for),
+     deep close, forest-900 footer -->
 <Layout
   title='Platform | Siren'
   description={`Sprout Heavy, Pluvora and Plantologist: farm records, irrigation intelligence and early disease detection, trained on ${PLANTOLOGIST.crops} crops and running with clients.`}
-  theme='cream'
+  theme='forest'
 >
-  <Nav variant='light' active='platform' />
+  <Nav theme='forest' active='platform' />
 
-  <main id='main' class='tech'>
-    <header class='tech-header'>
-      <p class='eyebrow'>Platform</p>
-      <h1>Tested on our land, running on yours</h1>
-      <p class='lede'>
-        Three tools that work together. Each was tested on our own land before
-        it reached a client, and each is now field validated.
-      </p>
-    </header>
+  <main id='main'>
+    <Section theme='forest' labelledby='platform-title' class='platform-top'>
+      <SectionHead
+        id='platform-title'
+        level={1}
+        eyebrow='Platform'
+        title='Tested on our land,'
+        payoff='running on yours.'
+        lead='Three tools that work together. Each was tested on our own land before it reached a client, and each is now field validated.'
+      />
 
-    <section class='products' aria-labelledby='products-title'>
-      <h2 id='products-title' class='visually-hidden'>What we build</h2>
-      {
-        products.map((product) => (
-          <article class='product'>
-            <div class='product-side'>
-              <p class='product-domain'>{product.domain}</p>
-              <h3>{product.name}</h3>
-              <p class='product-stage'>{product.stage}</p>
-            </div>
-            <p class='product-body'>{product.body}</p>
-          </article>
-        ))
-      }
-    </section>
-
-    <section class='services' aria-labelledby='services-title'>
-      <div class='markets-head'>
-        <h2 id='services-title'>What we solve</h2>
-        <p>
-          Five things we hear on almost every farm we walk onto, and what we do
-          about each one.
-        </p>
+      <h2 class='sr-only'>What we build</h2>
+      <div class='ds-grid ds-grid--2'>
+        {
+          products.map((product) => (
+            <article class='ds-card product'>
+              <p class='ds-label'>{product.domain}</p>
+              <h3 class='ds-card-title product-name'>{product.name}</h3>
+              <p class='ds-body'>{product.body}</p>
+              <p class='ds-small product-stage'>
+                {product.stage === "Field validated" ? (
+                  <svg viewBox='0 0 24 24' aria-hidden='true'>
+                    <circle cx='12' cy='12' r='10' />
+                    <path d='m9 12 2 2 4-4' />
+                  </svg>
+                ) : (
+                  <svg viewBox='0 0 24 24' aria-hidden='true'>
+                    <path d='M10.1 2.18a9.93 9.93 0 0 1 3.8 0' />
+                    <path d='M17.6 3.71a9.95 9.95 0 0 1 2.69 2.7' />
+                    <path d='M21.82 10.1a9.93 9.93 0 0 1 0 3.8' />
+                    <path d='M20.29 17.6a9.95 9.95 0 0 1-2.7 2.69' />
+                    <path d='M13.9 21.82a9.94 9.94 0 0 1-3.8 0' />
+                    <path d='M6.4 20.29a9.95 9.95 0 0 1-2.69-2.7' />
+                    <path d='M2.18 13.9a9.93 9.93 0 0 1 0-3.8' />
+                    <path d='M3.71 6.4a9.95 9.95 0 0 1 2.7-2.69' />
+                  </svg>
+                )}
+                {product.stage}
+              </p>
+            </article>
+          ))
+        }
       </div>
+    </Section>
+
+    <Section theme='cream' labelledby='services-title'>
+      <SectionHead
+        id='services-title'
+        eyebrow='What we solve'
+        title='Five things we hear on almost every farm,'
+        payoff='and what we do about each one.'
+      />
       <dl class='service-list'>
         {
           services.map((service) => (
@@ -136,263 +159,137 @@ const audiences = [
           ))
         }
       </dl>
-      <p class='services-cta'>
-        If any of those sound like your season, start with a pilot. We map your
-        farm from open data first, so you can see what we already know before
-        you commit to anything.
-        <a href='/pilots/#map'>Map my farm</a>
-      </p>
-    </section>
-
-    <section class='crops' aria-labelledby='crops-title'>
-      <div class='markets-head'>
-        <h2 id='crops-title'>{TESTING_CROPS.length} crops in testing, validated per crop</h2>
-        <p>
-          Our models are trained on {TESTING_CROPS.length} crops. Every new crop is
-          calibrated and validated in the field before we claim it.
+      <div class='services-cta'>
+        <p class='ds-body'>
+          If any of those sound like your season, start with a pilot. We map
+          your farm from open data first, so you can see what we already know
+          before you commit to anything.
         </p>
+        <div class='ds-pills'>
+          <a class='ds-pill ds-pill--filled' href='/pilots/#map'>Map my farm</a>
+        </div>
       </div>
-      <CropTicker variant='cream' />
-    </section>
+    </Section>
 
-    <section class='markets' aria-labelledby='markets-title'>
-      <div class='markets-head'>
-        <h2 id='markets-title'>Who it's for</h2>
-      </div>
-      <ul class='market-grid'>
+    <Section theme='forest' labelledby='crops-title'>
+      <SectionHead
+        id='crops-title'
+        eyebrow='Crop coverage'
+        title={`${TESTING_CROPS.length} crops in testing,`}
+        payoff='validated per crop.'
+        lead={`Our models are trained on ${TESTING_CROPS.length} crops. Every new crop is calibrated and validated in the field before we claim it.`}
+      />
+      <CropTicker />
+    </Section>
+
+    <Section theme='cream' labelledby='markets-title'>
+      <SectionHead
+        id='markets-title'
+        eyebrow="Who it's for"
+        title='From single estates'
+        payoff='to equipment makers.'
+      />
+      <ul class='ds-grid ds-grid--2 market-grid'>
         {
           audiences.map((audience) => (
-            <li>
-              <h3>{audience.name}</h3>
-              <p>{audience.body}</p>
+            <li class='ds-card'>
+              <h3 class='ds-card-title'>{audience.name}</h3>
+              <p class='ds-body'>{audience.body}</p>
             </li>
           ))
         }
       </ul>
-    </section>
+    </Section>
 
-    <SayHi variant='cream' />
+    <SayHi />
   </main>
-  <Footer variant='cream' />
+  <Footer />
 </Layout>
 
 <style>
-  .tech {
-    position: relative;
-    z-index: 2;
-    max-width: 1280px;
-    margin: 0 auto;
-    padding: 0 24px;
+  /* the first band sits under the fixed header */
+  :global(.ds-section.platform-top) {
+    padding-top: calc(var(--section-y) + 84px + env(safe-area-inset-top, 0px));
   }
 
-  .tech-header {
-    max-width: 1080px;
-    margin: 0 auto;
-    padding: calc(clamp(150px, 14vw, 220px) + env(safe-area-inset-top, 0px)) 0 0;
+  /* products: label, name, body, then the stage pinned to the foot so the
+     four cards line up */
+  .product {
     display: flex;
     flex-direction: column;
+  }
+  .product .product-name {
+    margin-top: 12px;
+    font-size: clamp(26px, 2.6vw, 34px);
+  }
+  .product .ds-body {
+    margin-top: 16px;
+  }
+  .product .product-stage {
+    display: inline-flex;
     align-items: center;
-    text-align: center;
+    gap: 10px;
+    margin-top: auto;
+    padding-top: 24px;
   }
-  .eyebrow {
-    margin: 0 0 clamp(12px, 1.2vw, 18px);
-    font-size: clamp(12px, 1.05vw, 15px);
-    letter-spacing: 0.2em;
-    text-transform: uppercase;
-    color: var(--color-stromboli);
-  }
-  .tech-header h1 {
-    margin: 0;
-    font-size: clamp(38px, 4vw, 60px);
-    line-height: 1.08;
-    color: var(--color-stromboli);
-    text-wrap: balance;
-  }
-  .lede {
-    margin: clamp(20px, 2vw, 28px) 0 0;
-    max-width: 38em;
-    font-size: clamp(17px, 1.45vw, 22px);
-    line-height: 1.5;
-    color: var(--color-te-papa-green);
-    text-wrap: pretty;
+  .product-stage svg {
+    width: 20px;
+    height: 20px;
+    flex: none;
+    fill: none;
+    stroke: var(--accent);
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
   }
 
-  .visually-hidden {
-    position: absolute;
-    width: 1px;
-    height: 1px;
-    overflow: hidden;
-    clip: rect(0 0 0 0);
-    white-space: nowrap;
-  }
-
-  /* products */
-  .products {
-    margin-top: clamp(56px, 6vw, 96px);
-    border-top: 1px solid rgba(47, 99, 87, 0.22);
-  }
-  .product {
-    display: grid;
-    grid-template-columns: minmax(220px, 1fr) 2fr;
-    gap: clamp(18px, 3vw, 56px);
-    padding: clamp(28px, 3.2vw, 48px) 0;
-    border-bottom: 1px solid rgba(47, 99, 87, 0.22);
-  }
-  .product-domain {
-    margin: 0 0 8px;
-    font-size: clamp(12px, 1vw, 14px);
-    letter-spacing: 0.14em;
-    text-transform: uppercase;
-    color: var(--color-stromboli);
-  }
-  .product-side h3 {
-    margin: 0;
-    font-size: clamp(28px, 2.8vw, 42px);
-    line-height: 1.1;
-    color: var(--color-stromboli);
-  }
-  .product-stage {
-    margin: 12px 0 0;
-    display: inline-block;
-    padding: 6px 13px;
-    border-radius: 999px;
-    border: 1px dashed rgba(47, 99, 87, 0.45);
-    font-size: clamp(12px, 1vw, 14px);
-    line-height: 1.3;
-    color: var(--color-te-papa-green);
-    opacity: 0.85;
-  }
-  .product-body {
-    margin: 0;
-    align-self: center;
-    font-size: clamp(16px, 1.4vw, 20px);
-    line-height: 1.55;
-    color: var(--color-te-papa-green);
-    text-wrap: pretty;
-  }
-
-  /* services */
-  .services {
-    margin-top: clamp(80px, 8vw, 140px);
-  }
+  /* what we solve: problem, then answer, on ruled rows */
   .service-list {
     margin: 0;
-    border-top: 1px solid rgba(47, 99, 87, 0.22);
+    border-top: 1px solid var(--rule);
   }
   .service-row {
     display: grid;
     grid-template-columns: minmax(220px, 1fr) 1.6fr;
-    gap: clamp(8px, 2.4vw, 44px);
-    padding: clamp(20px, 2.4vw, 30px) clamp(4px, 1vw, 12px);
-    border-bottom: 1px solid rgba(47, 99, 87, 0.22);
+    gap: var(--gutter) clamp(24px, 3vw, 48px);
+    align-items: baseline;
+    padding: clamp(20px, 2.2vw, 28px) 0;
+    border-bottom: 1px solid var(--rule);
   }
   .service-row dt {
     margin: 0;
     font-family: var(--font-display);
-    font-size: clamp(19px, 1.7vw, 25px);
+    font-weight: 400;
+    font-size: clamp(20px, 1.8vw, 24px);
     line-height: 1.2;
-    color: var(--color-stromboli);
+    color: var(--ink);
     text-wrap: pretty;
   }
   .service-row dd {
     margin: 0;
-    align-self: center;
-    font-size: clamp(15px, 1.3vw, 18px);
+    font-size: clamp(16px, 1.3vw, 17px);
     line-height: 1.55;
-    color: rgba(31, 63, 55, 0.82);
+    color: var(--ink);
     text-wrap: pretty;
   }
   .services-cta {
-    margin: clamp(26px, 3vw, 40px) auto 0;
+    margin-top: clamp(32px, 4vw, 48px);
     max-width: 44em;
-    text-align: center;
-    font-size: clamp(16px, 1.35vw, 19px);
-    line-height: 1.6;
-    color: var(--color-te-papa-green);
-    text-wrap: pretty;
   }
-  .services-cta a {
-    display: inline-block;
-    margin-left: 6px;
-    color: var(--color-stromboli);
-    font-weight: 600;
-    text-decoration: none;
-    border-bottom: 2px solid rgba(47, 99, 87, 0.35);
-    transition: border-color 200ms ease;
-  }
-  .services-cta a:hover {
-    border-bottom-color: var(--color-stromboli);
+  .services-cta .ds-pills {
+    margin-top: 24px;
   }
 
-  /* crops */
-  .crops {
-    margin-top: clamp(80px, 8vw, 140px);
-  }
-  /* markets */
-  .markets {
-    margin-top: clamp(80px, 8vw, 140px);
-  }
-  .markets-head {
-    max-width: 52em;
-    margin: 0 auto clamp(30px, 3.4vw, 50px);
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    text-align: center;
-  }
-  .markets-head h2 {
-    margin: 0;
-    font-size: clamp(30px, 3vw, 48px);
-    line-height: 1.12;
-    color: var(--color-stromboli);
-  }
-  .markets-head p {
-    margin: clamp(10px, 1vw, 16px) 0 0;
-    max-width: 38em;
-    font-size: clamp(16px, 1.35vw, 20px);
-    line-height: 1.5;
-    color: var(--color-te-papa-green);
-    text-wrap: pretty;
-  }
   .market-grid {
     margin: 0;
     padding: 0;
     list-style: none;
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: clamp(20px, 2.2vw, 32px);
-  }
-  .market-grid li {
-    border-radius: 1.5rem;
-    padding: clamp(22px, 2.4vw, 34px);
-    background: rgba(255, 255, 255, 0.55);
-    border: 1px solid rgba(47, 99, 87, 0.16);
-  }
-  .market-grid h3 {
-    margin: 0 0 10px;
-    font-size: clamp(20px, 1.8vw, 26px);
-    line-height: 1.2;
-    color: var(--color-stromboli);
-  }
-  .market-grid p {
-    margin: 0;
-    font-size: clamp(15px, 1.3vw, 18px);
-    line-height: 1.5;
-    color: var(--color-te-papa-green);
-    text-wrap: pretty;
   }
 
-  @media (max-width: 860px) {
+  @media (max-width: 760px) {
     .service-row {
       grid-template-columns: 1fr;
       gap: 8px;
-    }
-    .product {
-      grid-template-columns: 1fr;
-      gap: 14px;
-    }
-    .market-grid {
-      grid-template-columns: 1fr;
     }
   }
 </style>

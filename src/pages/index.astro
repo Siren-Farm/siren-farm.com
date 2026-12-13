@@ -13,13 +13,13 @@ import SayHi from "../components/SayHi.astro";
 import Footer from "../components/Footer.astro";
 ---
 
-<Layout>
-  <Nav variant='dark' active='home' />
+<!-- grounds alternate like the deck: deep cover, forest evidence, deep
+     statement, forest, cream reading, forest, deep status, cream people,
+     deep close, forest-900 footer -->
+<Layout theme='deep'>
+  <Nav theme='deep' active='home' />
   <Hero />
-  <main
-    id='main'
-    class='relative z-2 mx-auto max-w-[1556px] px-6 pt-[clamp(40px,4vw,70px)]'
-  >
+  <main id='main'>
     <ProofStrip />
     <Resilience />
     <Pillars />
@@ -27,7 +27,7 @@ import Footer from "../components/Footer.astro";
     <Stages />
     <Status />
     <Collaborate />
-    <SayHi variant='green' />
+    <SayHi />
   </main>
-  <Footer variant='green' />
+  <Footer />
 </Layout>

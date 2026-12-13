@@ -1,16 +1,12 @@
 ---
+import Section from "./Section.astro";
 import { PLANTOLOGIST, FIELD } from "../data/facts";
 
-// Four short proof points between the hero and the pillars. Big value,
-// small label. Text only, matching Status and Measure: no icons, no logos.
+// Four proof points under the hero: the number, then what it measures.
 const items = [
   {
-    value: "Field validated",
-    label: "on client farms across Europe, with southeastern Africa and the South Caucasus in preparation",
-  },
-  {
-    value: `${FIELD.precision} precision`,
-    label: "identifying trees at risk of loss in our first field season",
+    value: `${FIELD.precision}`,
+    label: "precision identifying trees at risk of loss in our first field season",
   },
   {
     value: "Up to 2 years",
@@ -18,62 +14,33 @@ const items = [
   },
   {
     value: `${PLANTOLOGIST.crops} crops`,
-    label: "Plantologist and Pluvora, trained on the same set",
+    label: "Plantologist and Pluvora are trained on the same set",
+  },
+  {
+    value: "Field validated",
+    label: "on client farms across Europe; southeastern Africa and the South Caucasus in preparation",
   },
 ];
 ---
 
-<section class='proof' aria-label='Where Siren stands today'>
-  <ul>
+<Section theme='forest' label='Where Siren stands today'>
+  <ul class='ds-grid ds-grid--4 ds-stats proof'>
     {
       items.map((item) => (
-        <li>
-          <p class='proof-value'>{item.value}</p>
-          <p class='proof-label'>{item.label}</p>
+        <li class='ds-stat ds-stat--sm'>
+          <p class='ds-stat__value'>{item.value}</p>
+          <p class='ds-stat__label'>{item.label}</p>
         </li>
       ))
     }
   </ul>
-</section>
+</Section>
 
 <style>
   .proof {
-    padding: clamp(48px, 5vw, 80px) 0 0;
-  }
-  .proof ul {
     margin: 0;
-    padding: clamp(24px, 2.6vw, 36px) 0;
+    padding: 0;
     list-style: none;
-    display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: clamp(18px, 2vw, 32px);
-    border-top: 1px solid rgba(240, 207, 135, 0.28);
-    border-bottom: 1px solid rgba(240, 207, 135, 0.28);
-  }
-  .proof-value {
-    margin: 0 0 6px;
-    font-family: var(--font-display);
-    font-size: clamp(20px, 1.9vw, 28px);
-    line-height: 1.15;
-    color: var(--color-putty);
-    text-wrap: balance;
-  }
-  .proof-label {
-    margin: 0;
-    font-size: clamp(13px, 1.1vw, 15px);
-    line-height: 1.45;
-    color: var(--color-white);
-    text-wrap: pretty;
-  }
-
-  /* two columns on phones, with the last item spanning the full width */
-  @media (max-width: 900px) {
-    .proof ul {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 22px clamp(18px, 4vw, 32px);
-    }
-    .proof li:last-child:nth-child(odd) {
-      grid-column: 1 / -1;
-    }
+    row-gap: 40px;
   }
 </style>

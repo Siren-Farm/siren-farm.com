@@ -1,6 +1,8 @@
 ---
 import Layout from "../layouts/Layout.astro";
 import Nav from "../components/Nav.astro";
+import Section from "../components/Section.astro";
+import SectionHead from "../components/SectionHead.astro";
 import SayHi from "../components/SayHi.astro";
 import Footer from "../components/Footer.astro";
 import { FIELD } from "../data/facts";
@@ -59,103 +61,89 @@ const schema = {
 };
 ---
 
+<!-- grounds: deep hero, cream questions (long reading), deep close,
+     forest-900 footer -->
 <Layout
   title='Research farm | Siren'
   description="Why Siren owns a research farm in Tondela, in the Dão, and what it is for."
-  theme='cream'
+  theme='deep'
   schema={schema}
 >
-  <Nav variant='light' active='research-farm' />
+  <Nav theme='deep' active='research-farm' />
 
   <main id='main'>
-    <header class='why-header'>
-      <p class='why-eyebrow'>Questions we actually get asked</p>
-      <h1>Our research farm</h1>
-      <p class='why-lede'>
-        Why we own a farm, and why Tondela. The short version: everything we
-        build is tried on our own land before it reaches yours.
-      </p>
-    </header>
+    <Section theme='deep' labelledby='farm-title' class='page-hero'>
+      <SectionHead
+        level={1}
+        id='farm-title'
+        eyebrow='Research farm · Tondela, Portugal'
+        title='Our research farm:'
+        payoff='everything we build is tried here before it reaches your land.'
+        lead='Why we own a farm, and why Tondela. These are the questions we actually get asked.'
+      />
+    </Section>
 
-    <div class='faq'>
-      {
-        faqs.map((faq, index) => (
-          <details class='faq-item' open={index === 0}>
-            <summary>
-              <span class='faq-q'>{faq.q}</span>
-              <span class='faq-sign' aria-hidden='true' />
-            </summary>
-            <div class='faq-a'>
-              {faq.intro?.map((paragraph) => <p>{paragraph}</p>)}
-              {faq.bullets && (
-                <ul>
-                  {faq.bullets.map((bullet) => (
-                    <li>{bullet}</li>
-                  ))}
-                </ul>
-              )}
-              {faq.close?.map((paragraph) => <p>{paragraph}</p>)}
-            </div>
-          </details>
-        ))
-      }
-    </div>
+    <Section theme='cream' labelledby='faq-title'>
+      <SectionHead
+        id='faq-title'
+        eyebrow='Questions we actually get asked'
+        title='Why a farm,'
+        payoff='and why Tondela.'
+      />
 
-    <SayHi variant='cream' />
+      <div class='faq'>
+        {
+          faqs.map((faq, index) => (
+            <details class='faq-item' open={index === 0}>
+              <summary>
+                <span class='faq-q'>{faq.q}</span>
+                <span class='faq-sign' aria-hidden='true' />
+              </summary>
+              <div class='faq-a'>
+                {faq.intro?.map((paragraph) => <p>{paragraph}</p>)}
+                {faq.bullets && (
+                  <ul>
+                    {faq.bullets.map((bullet) => (
+                      <li>{bullet}</li>
+                    ))}
+                  </ul>
+                )}
+                {faq.close?.map((paragraph) => <p>{paragraph}</p>)}
+              </div>
+            </details>
+          ))
+        }
+      </div>
+    </Section>
+
+    <SayHi />
   </main>
-  <Footer variant='cream' />
+  <Footer />
 </Layout>
 
 <style>
-  .why-header {
-    max-width: 1080px;
-    margin: 0 auto;
-    padding: calc(clamp(150px, 14vw, 220px) + env(safe-area-inset-top, 0px)) 24px 0;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    text-align: center;
+  /* the first band sits under the fixed 84px header */
+  .page-hero {
+    padding-top: calc(var(--section-y) + 84px + env(safe-area-inset-top, 0px));
   }
-  .why-eyebrow {
-    margin: 0 0 clamp(12px, 1.2vw, 18px);
-    font-size: clamp(12px, 1.05vw, 15px);
-    letter-spacing: 0.2em;
-    text-transform: uppercase;
-    color: var(--color-stromboli);
-  }
-  .why-header h1 {
-    margin: 0;
-    font-size: clamp(38px, 4vw, 60px);
-    line-height: 1.08;
-    color: var(--color-stromboli);
-    text-wrap: balance;
-  }
-  .why-lede {
-    margin: clamp(20px, 2vw, 28px) 0 0;
-    max-width: 38em;
-    font-size: clamp(17px, 1.45vw, 22px);
-    line-height: 1.5;
-    color: var(--color-te-papa-green);
-    text-wrap: pretty;
+  .page-hero :global(.ds-head) {
+    margin-bottom: 0;
   }
 
   .faq {
     max-width: 960px;
-    margin: clamp(48px, 5vw, 80px) auto 0;
-    padding: 0 24px;
+    border-top: 1px solid var(--rule);
   }
   .faq-item {
-    border-bottom: 1px solid rgba(47, 99, 87, 0.22);
-  }
-  .faq-item:first-child {
-    border-top: 1px solid rgba(47, 99, 87, 0.22);
+    border-bottom: 1px solid var(--rule);
   }
   summary {
     display: flex;
     align-items: center;
     justify-content: space-between;
     gap: 20px;
-    padding: clamp(20px, 2.2vw, 30px) 0;
+    min-height: 44px;
+    padding: clamp(20px, 2.2vw, 28px) 0;
     cursor: pointer;
     list-style: none;
   }
@@ -165,17 +153,21 @@ const schema = {
   }
   .faq-q {
     font-family: var(--font-display);
-    font-size: clamp(21px, 2.1vw, 32px);
+    font-weight: 400;
+    font-size: clamp(22px, 2vw, 26px);
     line-height: 1.2;
-    color: var(--color-stromboli);
+    color: var(--ink);
     text-wrap: pretty;
   }
-  /* a plus that becomes a minus, cheaper than an icon and always crisp */
+  summary:hover .faq-q {
+    color: var(--accent);
+  }
+  /* a plus that becomes a minus: two 2px strokes with round ends, in accent */
   .faq-sign {
     position: relative;
     flex: 0 0 auto;
-    width: 26px;
-    height: 26px;
+    width: 24px;
+    height: 24px;
   }
   .faq-sign::before,
   .faq-sign::after {
@@ -183,33 +175,36 @@ const schema = {
     position: absolute;
     top: 50%;
     left: 50%;
-    background: var(--color-aquamarine);
+    border-radius: 1px;
+    background: var(--accent);
     transform: translate(-50%, -50%);
-    transition: transform 260ms cubic-bezier(0.22, 1, 0.36, 1);
+    transition: transform 250ms ease-out;
   }
   .faq-sign::before {
-    width: 22px;
+    width: 18px;
     height: 2px;
   }
   .faq-sign::after {
     width: 2px;
-    height: 22px;
+    height: 18px;
   }
   .faq-item[open] .faq-sign::after {
     transform: translate(-50%, -50%) rotate(90deg);
   }
   .faq-a {
-    padding: 0 0 clamp(22px, 2.4vw, 34px);
+    padding: 0 0 clamp(24px, 2.6vw, 36px);
     max-width: 44em;
   }
-  .faq-a p {
+  .faq-a p,
+  .faq-a li {
     margin: 0 0 1em;
-    font-size: clamp(16px, 1.35vw, 19px);
+    font-size: clamp(16px, 1.3vw, 17px);
     line-height: 1.6;
-    color: var(--color-te-papa-green);
+    color: var(--ink);
     text-wrap: pretty;
   }
-  .faq-a p:last-child {
+  .faq-a p:last-child,
+  .faq-a li:last-child {
     margin-bottom: 0;
   }
   .faq-a ul {
@@ -222,14 +217,7 @@ const schema = {
   }
   .faq-a li {
     position: relative;
-    margin: 0 0 0.7em;
-    font-size: clamp(16px, 1.35vw, 19px);
-    line-height: 1.6;
-    color: var(--color-te-papa-green);
-    text-wrap: pretty;
-  }
-  .faq-a li:last-child {
-    margin-bottom: 0;
+    margin-bottom: 0.7em;
   }
   .faq-a li::before {
     content: "";
@@ -239,7 +227,7 @@ const schema = {
     width: 6px;
     height: 6px;
     border-radius: 50%;
-    background: var(--color-aquamarine);
+    background: var(--accent);
   }
 
   @media (max-width: 560px) {
@@ -248,15 +236,13 @@ const schema = {
       gap: 14px;
     }
     .faq-sign {
-      margin-top: 4px;
-      width: 22px;
-      height: 22px;
+      margin-top: 2px;
     }
-    .faq-sign::before {
-      width: 18px;
-    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .faq-sign::before,
     .faq-sign::after {
-      height: 18px;
+      transition: none;
     }
   }
 </style>

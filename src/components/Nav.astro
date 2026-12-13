@@ -1,20 +1,20 @@
 ---
-import Logo from "./Logo.astro";
+import Lockup from "./Lockup.astro";
 
-// Shared sticky nav: transparent over the page at top, condenses into a
-// floating frosted capsule once scrolled, tucks away scrolling down and
-// glides back the moment you scroll up.
-//  - "dark"  sits on the green pages (gold leaf, cream pills)
-//  - "light" sits on the cream pages (green leaf, green pills)
-// Below 960px the pills collapse into a full-screen drawer, which a phone
-// cannot fit next to the wordmark.
+// Site header: the small lockup on the left, navigation in Funnel Sans 400
+// 16px on the right, on the ground of the band beneath it, no border.
+// At the top of the page it is transparent over the first band; once
+// scrolled it becomes a solid forest-900 bar (no blur, no shadow), tucks
+// away scrolling down and comes back the moment you scroll up.
+// Below 960px the links collapse into a full-screen drawer.
 interface Props {
-  variant?: "dark" | "light";
+  /** ground of the page's first band, so the header reads on it */
+  theme?: "deep" | "forest" | "cream";
   /** omitted on pages that are not in the menu, e.g. 404 */
   active?: "home" | "platform" | "pilots" | "research-farm" | "about";
 }
 
-const { variant = "dark", active } = Astro.props;
+const { theme = "deep", active } = Astro.props;
 
 const links = [
   { href: "/", label: "Home", key: "home" },
@@ -25,19 +25,15 @@ const links = [
 ];
 ---
 
-<div id='site-nav-wrap' class={`nav-${variant}`}>
-  <nav id='site-nav' aria-label='Main'>
-    <div class='nav-bg' aria-hidden='true'></div>
-    <a class='nav-brand' href='/'>
-      <Logo tone={variant === "dark" ? "gold" : "dark"} class='nav-leaf' />
-      <span>Siren</span>
-    </a>
+<div id='site-nav-wrap' data-theme={theme} data-top-theme={theme}>
+  <nav id='site-nav' class='ds-wrap' aria-label='Main'>
+    <Lockup href='/' class='nav-brand' />
 
     <div class='nav-links'>
       {
         links.map((link) => (
           <a
-            class:list={["nav-pill", { active: active === link.key }]}
+            class:list={["nav-link", { active: active === link.key }]}
             href={link.href}
             aria-current={active === link.key ? "page" : undefined}
           >
@@ -61,8 +57,8 @@ const links = [
   </nav>
 </div>
 
-<div id='nav-drawer' class={`nav-drawer nav-${variant}`} hidden>
-  <nav aria-label='Main mobile'>
+<div id='nav-drawer' class='nav-drawer' data-theme='deep' hidden>
+  <nav class='ds-wrap' aria-label='Main mobile'>
     {
       links.map((link) => (
         <a
@@ -74,7 +70,7 @@ const links = [
         </a>
       ))
     }
-    <a class='drawer-mail' href='mailto:hi@siren-farm.com'>hi@siren-farm.com</a>
+    <a class='drawer-mail ds-link' href='mailto:hi@siren-farm.com'>hi@siren-farm.com</a>
   </nav>
 </div>
 
@@ -85,157 +81,81 @@ const links = [
     left: 0;
     right: 0;
     z-index: 50;
-    padding: env(safe-area-inset-top, 0px) clamp(12px, 2vw, 24px) 0;
-    transition: transform 380ms cubic-bezier(0.22, 1, 0.36, 1);
-  }
-  #site-nav-wrap.nav-hidden {
-    transform: translateY(-115%);
-  }
-  #site-nav {
-    position: relative;
-    max-width: 1556px;
-    margin: 0 auto;
-    display: flex;
-    flex-wrap: nowrap;
-    align-items: center;
-    justify-content: flex-end;
-    gap: 12px;
-    padding: clamp(14px, 1.6vw, 22px) clamp(14px, 1.8vw, 26px);
-    border-radius: 999px;
-    transition:
-      margin 320ms ease,
-      padding 320ms ease;
-  }
-  #site-nav-wrap.nav-scrolled #site-nav {
-    margin-top: 12px;
-    padding: 10px clamp(14px, 1.8vw, 26px);
-  }
-  /* the capsule glass lives on an absolute child: iOS Safari samples fixed
-     elements near the top edge to tint the status bar, but skips absolutely
-     positioned children; keeping the photo composited behind the island */
-  .nav-bg {
-    position: absolute;
-    inset: 0;
-    z-index: -1;
-    border-radius: 999px;
+    padding-top: env(safe-area-inset-top, 0px);
     background: transparent;
     transition:
-      background 320ms ease,
-      box-shadow 320ms ease;
+      transform 300ms ease-out,
+      background-color 200ms ease-out;
   }
-  #site-nav-wrap.nav-scrolled .nav-bg {
-    -webkit-backdrop-filter: blur(20px);
-    backdrop-filter: blur(20px);
+  #site-nav-wrap.nav-scrolled {
+    background: var(--ground);
   }
-  .nav-dark.nav-scrolled .nav-bg {
-    background: var(--color-glass);
-    box-shadow: 0 16px 60px rgba(31, 63, 55, 0.18);
+  #site-nav-wrap.nav-hidden {
+    transform: translateY(-110%);
   }
-  .nav-light.nav-scrolled .nav-bg {
-    background: rgba(255, 255, 255, 0.45);
-    box-shadow: 0 16px 60px rgba(31, 63, 55, 0.16);
-  }
-
-  .nav-brand {
-    margin-right: auto;
-    display: inline-flex;
+  #site-nav {
+    display: flex;
     align-items: center;
-    gap: 14px;
-    text-decoration: none;
+    justify-content: flex-end;
+    gap: 8px;
+    min-height: 84px;
+    transition: min-height 200ms ease-out;
   }
-  .nav-brand :global(.nav-leaf) {
-    width: 38px;
-    flex: 0 0 auto;
+  #site-nav-wrap.nav-scrolled #site-nav {
+    min-height: 68px;
   }
-  .nav-brand span {
-    font-family: var(--font-display);
-    font-size: 22px;
-    line-height: 1;
-    letter-spacing: 0.04em;
-  }
-  .nav-dark .nav-brand span {
-    color: var(--color-putty);
-  }
-  .nav-light .nav-brand span {
-    color: var(--color-te-papa-green);
+  #site-nav :global(.nav-brand) {
+    margin-right: auto;
   }
 
   .nav-links {
     display: flex;
     align-items: center;
-    gap: 8px;
+    gap: clamp(16px, 2.4vw, 36px);
   }
-
-  .nav-pill {
+  .nav-link {
     display: inline-flex;
     align-items: center;
-    padding: 0.5rem 1.1rem;
-    border-radius: 999px;
-    border: 1px solid transparent;
-    font-size: 1rem;
+    min-height: 44px;
+    font-size: 16px;
     line-height: 1.5;
+    color: var(--ink);
     text-decoration: none;
     white-space: nowrap;
-    transition:
-      background 250ms ease,
-      color 250ms ease;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 8px;
+    transition: color 200ms ease-out;
   }
-  .nav-dark .nav-pill {
-    border-color: rgba(240, 207, 135, 0.5);
-    color: var(--color-rum-swizzle);
+  .nav-link:hover {
+    color: var(--accent);
   }
-  .nav-dark .nav-pill:hover,
-  .nav-dark .nav-pill.active {
-    border-color: transparent;
-    background: var(--color-rum-swizzle);
-    color: var(--color-te-papa-green);
-  }
-  .nav-light .nav-pill {
-    border-color: rgba(47, 99, 87, 0.45);
-    color: var(--color-te-papa-green);
-  }
-  .nav-light .nav-pill:hover,
-  .nav-light .nav-pill.active {
-    border-color: transparent;
-    background: var(--color-stromboli);
-    color: var(--color-rum-swizzle);
+  .nav-link.active {
+    color: var(--accent);
+    text-decoration-line: underline;
   }
 
-  /* ── hamburger ─────────────────────────────────────────────── */
+  /* ── menu button ───────────────────────────────────────────── */
   .nav-toggle {
     display: none;
     position: relative;
-    width: 46px;
-    height: 46px;
+    width: 48px;
+    height: 48px;
     padding: 0;
     border-radius: 999px;
-    border: 1px solid transparent;
+    border: 2px solid var(--accent);
     background: transparent;
     cursor: pointer;
     flex: 0 0 auto;
   }
-  .nav-dark .nav-toggle {
-    border-color: rgba(240, 207, 135, 0.5);
-  }
-  .nav-light .nav-toggle {
-    border-color: rgba(47, 99, 87, 0.45);
-  }
   .bar {
     position: absolute;
     left: 50%;
-    width: 20px;
+    width: 18px;
     height: 2px;
     border-radius: 2px;
+    background: var(--ink);
     transform: translateX(-50%);
-    transition:
-      transform 280ms cubic-bezier(0.22, 1, 0.36, 1),
-      opacity 200ms ease;
-  }
-  .nav-dark .bar {
-    background: var(--color-rum-swizzle);
-  }
-  .nav-light .bar {
-    background: var(--color-te-papa-green);
+    transition: transform 250ms ease-out;
   }
   .bar-1 {
     top: 18px;
@@ -258,13 +178,9 @@ const links = [
     display: flex;
     flex-direction: column;
     justify-content: center;
-    align-items: center;
-    gap: clamp(10px, 2.4vh, 20px);
-    padding: calc(96px + env(safe-area-inset-top, 0px)) 24px 48px;
-    -webkit-backdrop-filter: blur(28px);
-    backdrop-filter: blur(28px);
+    padding: calc(96px + env(safe-area-inset-top, 0px)) 0 48px;
     opacity: 0;
-    transition: opacity 260ms ease;
+    transition: opacity 250ms ease-out;
   }
   .nav-drawer[hidden] {
     display: none;
@@ -272,49 +188,25 @@ const links = [
   .nav-drawer.open {
     opacity: 1;
   }
-  .nav-drawer.nav-dark {
-    background: rgba(31, 63, 55, 0.93);
-  }
-  .nav-drawer.nav-light {
-    background: rgba(245, 245, 225, 0.95);
-  }
   .nav-drawer nav {
     display: flex;
     flex-direction: column;
-    align-items: center;
-    gap: clamp(10px, 2.4vh, 20px);
-    width: 100%;
+    align-items: flex-start;
+    gap: clamp(8px, 2vh, 16px);
   }
   .drawer-link {
     font-family: var(--font-display);
-    font-size: clamp(30px, 8vw, 44px);
-    line-height: 1.15;
+    font-size: clamp(30px, 8vw, 40px);
+    line-height: 1.2;
+    color: var(--ink);
     text-decoration: none;
-    transition: color 200ms ease;
   }
-  .nav-drawer.nav-dark .drawer-link {
-    color: var(--color-rum-swizzle);
-  }
-  .nav-drawer.nav-dark .drawer-link.active {
-    color: var(--color-saffron-mango);
-  }
-  .nav-drawer.nav-light .drawer-link {
-    color: var(--color-te-papa-green);
-  }
-  .nav-drawer.nav-light .drawer-link.active {
-    color: var(--color-stromboli);
+  .drawer-link.active {
+    color: var(--accent);
   }
   .drawer-mail {
-    margin-top: clamp(16px, 4vh, 36px);
+    margin-top: clamp(20px, 4vh, 36px);
     font-size: 18px;
-    text-decoration: underline;
-    text-underline-offset: 5px;
-  }
-  .nav-drawer.nav-dark .drawer-mail {
-    color: var(--color-putty);
-  }
-  .nav-drawer.nav-light .drawer-mail {
-    color: var(--color-stromboli);
   }
 
   @media (max-width: 960px) {
@@ -323,14 +215,6 @@ const links = [
     }
     .nav-toggle {
       display: block;
-    }
-  }
-  @media (max-width: 420px) {
-    .nav-brand :global(.nav-leaf) {
-      width: 32px;
-    }
-    .nav-brand span {
-      font-size: 19px;
     }
   }
   /* a short landscape phone cannot centre the links; let it scroll */
@@ -352,11 +236,17 @@ const links = [
     // while the drawer is open the page behind is locked; ignore scroll
     if (drawer.classList.contains("open")) return;
     const y = window.scrollY;
-    wrap.classList.toggle("nav-scrolled", y > 64);
+    const scrolled = y > 64;
+    wrap.classList.toggle("nav-scrolled", scrolled);
+    wrap.dataset.theme = scrolled ? "deep" : wrap.dataset.topTheme;
     if (y < 320) wrap.classList.remove("nav-hidden");
     else if (y > lastY + 6) wrap.classList.add("nav-hidden");
     else if (y < lastY - 6) wrap.classList.remove("nav-hidden");
     lastY = y;
+  };
+
+  const onScrollTheme = () => {
+    wrap.dataset.theme = window.scrollY > 64 ? "deep" : wrap.dataset.topTheme;
   };
 
   const setDrawer = (open: boolean) => {
@@ -368,7 +258,9 @@ const links = [
       // let the browser paint the hidden state before fading in
       requestAnimationFrame(() => drawer.classList.add("open"));
       wrap.classList.remove("nav-hidden");
+      wrap.dataset.theme = "deep";
     } else {
+      onScrollTheme();
       drawer.classList.remove("open");
       setTimeout(() => {
         if (!drawer.classList.contains("open")) drawer.hidden = true;

@@ -1,7 +1,8 @@
 ---
 import Layout from "../layouts/Layout.astro";
 import Nav from "../components/Nav.astro";
-import Logo from "../components/Logo.astro";
+import Section from "../components/Section.astro";
+import SectionHead from "../components/SectionHead.astro";
 import Founders from "../components/Founders.astro";
 import NameStory from "../components/NameStory.astro";
 import Partners from "../components/Partners.astro";
@@ -9,74 +10,44 @@ import SayHi from "../components/SayHi.astro";
 import Footer from "../components/Footer.astro";
 ---
 
+<!-- grounds alternate: deep page hero, cream founders, deep statement,
+     cream name story, forest recognition, cream partners (third-party
+     logos), deep close, forest-900 footer -->
 <Layout
   title='About | Siren'
   description='Siren is a majority women-owned agricultural intelligence company in Tondela, Portugal, bootstrapped by two founders: a molecular biologist and an industrial-systems CTO.'
-  theme='cream'
+  theme='deep'
 >
-  <Nav variant='light' active='about' />
+  <Nav theme='deep' active='about' />
 
-  <!-- page header; centered, echoing the home hero -->
-  <header id='main' class='about-header'>
-    <h1>Tried on our own land first</h1>
-    <p>
-      Siren is an agricultural intelligence company in Tondela, Portugal. We
-      bring together plant science, field engineering and applied AI, and we
-      test everything on our own land first.
-    </p>
-  </header>
+  <main id='main'>
+    <Section theme='deep' labelledby='about-title'>
+      <div class='about-hero'>
+        <SectionHead
+          level={1}
+          id='about-title'
+          eyebrow='About · Tondela, Portugal'
+          title='Tried on our own land'
+          payoff='first.'
+          lead='Siren is an agricultural intelligence company in Tondela, Portugal. We bring together plant science, field engineering and applied AI, and we test everything on our own land first.'
+        />
+      </div>
+    </Section>
 
-  <!-- centered dark-green mark below the copy (putty vanished on the cream), content overlapping it -->
-  <div class='about-leaf'>
-    <Logo tone='dark' class='about-leaf-mark' />
-  </div>
-
-  <Founders />
-  <NameStory />
-  <Partners />
-  <SayHi variant='cream' />
-  <Footer variant='cream' />
+    <Founders />
+    <NameStory />
+    <Partners />
+    <SayHi />
+  </main>
+  <Footer />
 </Layout>
 
 <style>
-  .about-header {
-    position: relative;
-    z-index: 1;
-    max-width: 1080px;
-    margin: 0 auto;
-    padding: calc(clamp(150px, 14vw, 220px) + env(safe-area-inset-top, 0px)) 24px 0;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    text-align: center;
+  /* the first band sits under the fixed 84px header */
+  .about-hero {
+    padding-top: calc(84px + env(safe-area-inset-top, 0px));
   }
-  .about-header h1 {
-    margin: 0;
-    font-size: clamp(40px, 4vw, 60px);
-    line-height: 1.08;
-    color: var(--color-stromboli);
-    text-wrap: pretty;
-  }
-  .about-header p {
-    margin: clamp(20px, 2vw, 28px) 0 0;
-    max-width: 38em;
-    font-size: clamp(17px, 1.45vw, 22px);
-    line-height: 1.5;
-    color: var(--color-te-papa-green);
-    text-wrap: pretty;
-  }
-
-  /* same move as the home hero; the founders grid overlaps the leaf */
-  .about-leaf {
-    position: relative;
-    z-index: 0;
-    display: flex;
-    justify-content: center;
-    margin-top: clamp(16px, 2.5vw, 40px);
-    margin-bottom: clamp(-96px, -5.5vw, -60px);
-    pointer-events: none;
-  }
-  .about-leaf :global(.about-leaf-mark) {
-    width: clamp(330px, 29vw, 500px);
+  .about-hero :global(.ds-head) {
+    margin-bottom: 0;
   }
 </style>
