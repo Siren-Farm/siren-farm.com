@@ -1,0 +1,34 @@
+---
+// One full-width band on one ground. Pages are a stack of these, alternating
+// grounds the way the deck alternates slides: `deep` for statements and the
+// close, `forest` for evidence and product, `cream` for people, partners
+// and long reading.
+interface Props {
+  theme?: "forest" | "deep" | "cream";
+  id?: string;
+  labelledby?: string;
+  label?: string;
+  class?: string;
+  /** set false for a band that manages its own width (full-bleed media) */
+  wrap?: boolean;
+}
+
+const {
+  theme = "forest",
+  id,
+  labelledby,
+  label,
+  class: className,
+  wrap = true,
+} = Astro.props;
+---
+
+<section
+  data-theme={theme}
+  id={id}
+  aria-labelledby={labelledby}
+  aria-label={label}
+  class:list={["ds-section", className]}
+>
+  {wrap ? <div class='ds-wrap'><slot /></div> : <slot />}
+</section>

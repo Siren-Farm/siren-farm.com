@@ -1,5 +1,6 @@
 ---
-import GlassCard from "./GlassCard.astro";
+import Section from "./Section.astro";
+import SectionHead from "./SectionHead.astro";
 
 // Four claims that hold for every crop and every client.
 const pillars = [
@@ -30,80 +31,24 @@ const pillars = [
 ];
 ---
 
-<section class='pillars' aria-labelledby='pillars-title'>
-  <div class='pillars-header'>
-    <h2 id='pillars-title'>Why this works</h2>
-    <p>Four things that hold for every crop and every client.</p>
-  </div>
+<Section theme='forest' labelledby='pillars-title'>
+  <SectionHead
+    id='pillars-title'
+    eyebrow='Why this works'
+    title='Four things hold.'
+    payoff='For every crop and every client.'
+  />
 
-  <div id='pillar-grid'>
+  <div class='ds-grid ds-grid--2'>
     {
       pillars.map((pillar) => (
-        <GlassCard>
-          <div class='pillar-body'>
-            <h3>{pillar.title}</h3>
-            {pillar.paragraphs.map((paragraph) => (
-              <p>{paragraph}</p>
-            ))}
-          </div>
-        </GlassCard>
+        <article class='ds-card'>
+          <h3 class='ds-card-title'>{pillar.title}</h3>
+          {pillar.paragraphs.map((paragraph) => (
+            <p class='ds-body'>{paragraph}</p>
+          ))}
+        </article>
       ))
     }
   </div>
-</section>
-
-<style>
-  .pillars {
-    padding: clamp(96px, 10vw, 168px) 0 0;
-  }
-  .pillars-header {
-    max-width: 52em;
-    margin: 0 auto clamp(36px, 4vw, 60px);
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    text-align: center;
-  }
-  .pillars-header h2 {
-    margin: 0;
-    font-size: clamp(36px, 3.2vw, 52px);
-    line-height: 1.12;
-    color: var(--color-saffron-mango);
-  }
-  .pillars-header p {
-    margin: clamp(10px, 1vw, 16px) 0 0;
-    max-width: 34em;
-    font-size: clamp(17px, 1.45vw, 22px);
-    line-height: 1.5;
-    color: var(--color-white);
-    text-wrap: pretty;
-  }
-
-  #pillar-grid {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: clamp(20px, 2.2vw, 32px);
-  }
-  @media (max-width: 760px) {
-    #pillar-grid {
-      grid-template-columns: 1fr;
-    }
-  }
-  .pillar-body {
-    display: flex;
-    flex-direction: column;
-    gap: 20px;
-  }
-  .pillar-body h3 {
-    margin: 0;
-    font-size: clamp(28px, 2.4vw, 36px);
-    line-height: 1.25;
-    color: var(--color-saffron-mango);
-  }
-  .pillar-body p {
-    margin: 0;
-    font-size: clamp(16px, 1.5vw, 20px);
-    line-height: 1.4;
-    color: var(--color-white);
-  }
-</style>
+</Section>

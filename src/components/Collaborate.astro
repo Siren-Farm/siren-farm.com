@@ -1,5 +1,6 @@
 ---
-import GlassCard from "./GlassCard.astro";
+import Section from "./Section.astro";
+import SectionHead from "./SectionHead.astro";
 
 const audiences = [
   {
@@ -23,83 +24,25 @@ const audiences = [
 ];
 ---
 
-<div class='collab'>
-  <div class='collab-header'>
-    <h2>How we work with people</h2>
-    <p>Growers first, and everyone who helps us get there.</p>
-  </div>
+<Section theme='cream' labelledby='collab-title'>
+  <SectionHead
+    id='collab-title'
+    eyebrow='How we work with people'
+    title='Growers first,'
+    payoff='and everyone who helps us get there.'
+  />
 
-  <div id='collab-grid'>
+  <div class='ds-grid ds-grid--3'>
     {
       audiences.map((audience) => (
-        <GlassCard>
-          <div class='collab-body'>
-            <h3>{audience.title}</h3>
-            {audience.paragraphs.map((paragraph) => (
-              <p>{paragraph}</p>
-            ))}
-          </div>
-        </GlassCard>
+        <article class='ds-card'>
+          <h3 class='ds-card-title'>{audience.title}</h3>
+          {audience.paragraphs.map((paragraph) => (
+            <p class='ds-body'>{paragraph}</p>
+          ))}
+        </article>
       ))
     }
   </div>
-</div>
+</Section>
 
-<style>
-  /* a new topic begins here; major section break */
-  .collab {
-    padding: clamp(96px, 10vw, 168px) 0 0;
-  }
-  .collab-header {
-    max-width: 52em;
-    margin: 0 auto;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    text-align: center;
-    gap: 14px;
-  }
-  .collab-header h2 {
-    margin: 0;
-    font-size: clamp(36px, 3.2vw, 52px);
-    line-height: 1.12;
-    color: var(--color-saffron-mango);
-  }
-  .collab-header p {
-    margin: clamp(6px, 1vw, 14px) 0 0;
-    max-width: 36em;
-    font-size: clamp(17px, 1.45vw, 22px);
-    line-height: 1.5;
-    color: var(--color-white);
-    text-wrap: pretty;
-  }
-  #collab-grid {
-    margin-top: clamp(36px, 4vw, 60px);
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: clamp(20px, 2.2vw, 32px);
-    align-items: stretch;
-  }
-  @media (max-width: 1000px) {
-    #collab-grid {
-      grid-template-columns: 1fr;
-    }
-  }
-  .collab-body {
-    display: flex;
-    flex-direction: column;
-    gap: 18px;
-  }
-  .collab-body h3 {
-    margin: 0;
-    font-size: clamp(28px, 2.4vw, 36px);
-    line-height: 1.25;
-    color: var(--color-saffron-mango);
-  }
-  .collab-body p {
-    margin: 0;
-    font-size: clamp(16px, 1.5vw, 20px);
-    line-height: 1.4;
-    color: var(--color-white);
-  }
-</style>

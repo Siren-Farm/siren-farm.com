@@ -1,5 +1,8 @@
 ---
 import { Image } from "astro:assets";
+
+import Section from "./Section.astro";
+import SectionHead from "./SectionHead.astro";
 import airv from "../assets/partners/airv.svg";
 import upv from "../assets/partners/upv.png";
 import viteb from "../assets/partners/viteb.svg";
@@ -8,7 +11,8 @@ import viteb from "../assets/partners/viteb.svg";
 //  . partners appear as logos only, with no text about the nature of the
 //    relationship
 //  . each logo uses the organisation's own published dark or colour file,
-//    never a white-on-dark variant (invisible on the cream page)
+//    in its own colours, on a white plate (radius 12) inside a cream card;
+//    never directly on green, never a white-on-dark variant
 //  . a logo reads as endorsement, so only organisations that agreed appear
 const recognition = [
   { name: "AI Summit Barcelona 2026", note: "One of five finalists in the Pitch Competition" },
@@ -24,111 +28,85 @@ const logos = [
 ];
 ---
 
-<section class='recognition' aria-labelledby='recognition-title'>
-  <h2 id='recognition-title'>Recognition</h2>
-  <ul class='list'>
+<Section theme='forest' id='recognition' labelledby='recognition-title'>
+  <SectionHead
+    id='recognition-title'
+    eyebrow='Recognition'
+    title='Finalists and selections,'
+    payoff='so far.'
+  />
+  <ul class='ds-grid ds-grid--2 recognition-list'>
     {
       recognition.map((item) => (
         <li>
-          <span class='name'>{item.name}</span>
-          <span class='note'>{item.note}</span>
+          <h3 class='ds-card-title'>{item.name}</h3>
+          <p class='ds-body'>{item.note}</p>
         </li>
       ))
     }
   </ul>
-</section>
+</Section>
 
-<section class='partners' aria-labelledby='partners-title'>
-  <h2 id='partners-title'>Partners</h2>
-  <ul class='logos'>
-    {
-      logos.map((logo) => (
-        <li>
-          <Image src={logo.src} alt={logo.alt} height={60} densities={[1, 2]} />
-        </li>
-      ))
-    }
-  </ul>
-</section>
+<Section theme='cream' id='partners' labelledby='partners-title'>
+  <SectionHead id='partners-title' eyebrow='Partners' title='In good' payoff='company.' />
+  <div class='ds-card'>
+    <ul class='logos'>
+      {
+        logos.map((logo) => (
+          <li class='plate'>
+            <Image src={logo.src} alt={logo.alt} height={60} densities={[1, 2]} />
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</Section>
 
 <style>
-  .recognition,
-  .partners {
-    max-width: 1080px;
-    margin: 0 auto;
-    padding: clamp(80px, 8vw, 140px) 24px 0;
-  }
-  .partners {
-    padding-top: clamp(56px, 6vw, 96px);
-  }
-  h2 {
-    margin: 0 0 clamp(24px, 2.6vw, 36px);
-    text-align: center;
-    font-size: clamp(30px, 3vw, 48px);
-    line-height: 1.12;
-    color: var(--color-stromboli);
-  }
-
-  .list {
+  .recognition-list {
     margin: 0;
-    padding: clamp(24px, 2.6vw, 36px) 0 0;
+    padding: 0;
     list-style: none;
-    border-top: 1px solid rgba(47, 99, 87, 0.2);
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: clamp(20px, 2.6vw, 36px) clamp(20px, 3vw, 48px);
-    text-align: center;
+    row-gap: 40px;
   }
-  .list li {
-    display: flex;
-    flex-direction: column;
-    gap: 4px;
+  .recognition-list li {
+    padding-top: 20px;
+    border-top: 1px solid var(--rule);
   }
-  .name {
-    font-family: var(--font-display);
-    font-size: clamp(18px, 1.5vw, 22px);
-    line-height: 1.25;
-    color: var(--color-te-papa-green);
-  }
-  .note {
-    font-size: clamp(15px, 1.2vw, 17px);
-    line-height: 1.45;
-    color: rgba(31, 63, 55, 0.78);
-    text-wrap: pretty;
+  .recognition-list .ds-body {
+    margin-top: 8px;
   }
 
   .logos {
     margin: 0;
-    padding: clamp(28px, 3vw, 44px) 0 0;
+    padding: 0;
     list-style: none;
-    border-top: 1px solid rgba(47, 99, 87, 0.2);
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--gutter);
+  }
+  /* the only white on the site: a plate behind another organisation's logo */
+  .plate {
     display: flex;
-    flex-wrap: wrap;
     align-items: center;
     justify-content: center;
-    gap: clamp(28px, 5vw, 72px);
-  }
-  .logos li {
-    display: flex;
+    min-height: clamp(112px, 10vw, 140px);
+    padding: 24px 28px;
+    border-radius: var(--radius-sm);
+    background: var(--color-plate);
   }
   /* height-matched, so marks of different proportions read as one row */
-  .logos :global(img) {
+  .plate :global(img) {
+    display: block;
     height: clamp(34px, 3.4vw, 50px);
     width: auto;
+    max-width: 100%;
+    object-fit: contain;
   }
 
   @media (max-width: 760px) {
-    .list {
-      grid-template-columns: 1fr;
-      gap: 18px;
-    }
-  }
-  @media (max-width: 560px) {
     .logos {
-      gap: 26px 32px;
-    }
-    .logos :global(img) {
-      height: 30px;
+      grid-template-columns: 1fr;
     }
   }
 </style>

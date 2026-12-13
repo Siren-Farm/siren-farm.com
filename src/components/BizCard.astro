@@ -2,9 +2,11 @@
 import { Image } from "astro:assets";
 import type { ImageMetadata } from "astro";
 
-import Logo from "./Logo.astro";
+import Lockup from "./Lockup.astro";
 
 // The slim, mobile-first business card behind the founders' QR codes.
+// A person, so it sits on cream (PersonCard pattern): round portrait, name
+// in Funnel Display, role as an uppercase label in accent (bronze on cream).
 // Extra sections (e.g. Bea's publications) go in the default slot,
 // between the bio card and the sign-off.
 interface Props {
@@ -34,44 +36,49 @@ const {
 const email = "hi@siren-farm.com";
 ---
 
-<div class='card-page'>
+<main id='main' class='card-page' data-theme='cream'>
   <div class='card-col'>
     <!-- identity -->
     <div class='identity'>
       <Image
         src={photo}
         alt={photoAlt}
-        widths={[312]}
-        sizes='156px'
+        widths={[152, 304]}
+        sizes='152px'
         class='portrait'
         style={`object-position: ${photoFocus};`}
       />
-      <div class='identity-text'>
-        <h1>{name}</h1>
-        <p class='role'>{role}, Siren</p>
-        <div class='location'>
-          <Logo tone='dark' class='location-leaf' />
-          <span>Tondela, Portugal</span>
-        </div>
-      </div>
+      <h1 class='name'>{name}</h1>
+      <p class='ds-label'>{role} · Siren</p>
+      <p class='location'>
+        <!-- Lucide map-pin: outline, 2px stroke, in accent -->
+        <svg class='pin' viewBox='0 0 24 24' width='20' height='20' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true'>
+          <path d='M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0' />
+          <circle cx='12' cy='10' r='3' />
+        </svg>
+        <span>Tondela, Portugal</span>
+      </p>
     </div>
 
     <!-- actions -->
     <div class='actions'>
-      <a class='btn-solid' href={saveHref} target='_blank' rel='noopener'>
-        Save my contact <span class='btn-arrow'>→</span>
+      <a class='ds-pill ds-pill--filled' href={saveHref} target='_blank' rel='noopener'>
+        Save my contact
+        <svg class='icon' viewBox='0 0 24 24' aria-hidden='true'
+          ><path d='M5 12h14'></path><path d='m12 5 7 7-7 7'></path></svg
+        >
       </a>
       <div class='actions-grid'>
         <a
-          class='pill-green'
+          class='ds-pill'
           href='https://www.linkedin.com/company/sirenagtech'
           target='_blank'
           rel='noopener'>LinkedIn</a
         >
-        <a class='pill-green' href='/'>siren-farm.com</a>
+        <a class='ds-pill' href='/'>siren-farm.com</a>
       </div>
       <a
-        class='pill-green'
+        class='ds-pill'
         href='https://maps.app.goo.gl/WF9fXFpXYvbAiu5r8'
         target='_blank'
         rel='noopener'>Sítio do Poço, Caparosinha, Tondela</a
@@ -79,34 +86,33 @@ const email = "hi@siren-farm.com";
     </div>
 
     <!-- bio -->
-    <div class='white-card'>
-      <p class='card-label'>{bioLabel}</p>
-      {paragraphs.map((paragraph) => <p class='bio-text'>{paragraph}</p>)}
-      <div class='chips'>
-        {tags.map((tag) => <span>{tag}</span>)}
-      </div>
-    </div>
+    <section class='ds-card bio' aria-label={bioLabel}>
+      <p class='ds-label'>{bioLabel}</p>
+      {paragraphs.map((paragraph) => <p class='ds-body'>{paragraph}</p>)}
+      <p class='ds-small tags'>
+        <span class='sr-only'>Areas: </span>
+        {tags.join(" · ")}
+      </p>
+    </section>
 
     <slot />
 
-    <!-- sign-off -->
-    <div class='sign-off'>
-      <div class='sign-off-lockup'>
-        <Logo tone='dark' class='sign-off-leaf' />
-        <p>With love, from Tondela</p>
-        <a href={`mailto:${email}`}>{email}</a>
-      </div>
-    </div>
+    <!-- sign-off, under the gold rule like the ContactRow -->
+    <footer class='sign-off'>
+      <hr class='ds-rule ds-rule--accent' />
+      <Lockup />
+      <p>With love, from Tondela</p>
+      <a class='ds-link' href={`mailto:${email}`}>{email}</a>
+    </footer>
   </div>
-</div>
+</main>
 
 <style>
   .card-page {
     min-height: 100vh;
-    background: var(--color-rum-swizzle);
     display: flex;
     justify-content: center;
-    padding: calc(clamp(32px, 6vw, 64px) + env(safe-area-inset-top, 0px)) 20px
+    padding: calc(clamp(40px, 6vw, 64px) + env(safe-area-inset-top, 0px)) 20px
       calc(56px + env(safe-area-inset-bottom, 0px));
   }
   .card-col {
@@ -114,177 +120,113 @@ const email = "hi@siren-farm.com";
     max-width: 480px;
     display: flex;
     flex-direction: column;
-    gap: 22px;
+    gap: 28px;
   }
 
+  /* identity */
   .identity {
     display: flex;
     flex-direction: column;
-    align-items: center;
-    text-align: center;
-    gap: 16px;
+    align-items: flex-start;
   }
-  :global(.portrait) {
+  .identity :global(.portrait) {
     display: block;
-    width: 156px;
-    height: 156px;
+    width: 152px;
+    height: 152px;
     object-fit: cover;
     border-radius: 50%;
-    border: 3px solid var(--color-saffron-mango);
-    box-shadow: 0 12px 50px rgba(31, 63, 55, 0.18);
   }
-  .identity-text {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 6px;
-  }
-  .identity-text h1 {
-    margin: 0;
-    font-size: 36px;
+  .name {
+    margin: 24px 0 0;
+    font-family: var(--font-display);
+    font-weight: 400;
+    font-size: 40px;
     line-height: 1.1;
-    color: var(--color-stromboli);
+    color: var(--ink);
   }
-  .role {
-    margin: 0;
-    font-size: 16px;
-    line-height: 1.45;
-    color: var(--color-stromboli);
+  .identity .ds-label {
+    margin-top: 10px;
+  }
+  .location .pin {
+    flex: none;
+    width: 20px;
+    height: 20px;
+    color: var(--accent);
   }
   .location {
     display: flex;
     align-items: center;
-    gap: 8px;
-    margin-top: 4px;
-  }
-  .location :global(.location-leaf) {
-    width: 22px;
-  }
-  .location span {
-    font-family: var(--font-display);
-    font-size: 15px;
-    color: var(--color-te-papa-green);
+    gap: 10px;
+    margin: 14px 0 0;
+    font-size: 16px;
+    line-height: 1.4;
+    color: var(--ink);
   }
 
+  /* actions: one filled pill (primary), the rest outlined */
   .actions {
     display: flex;
     flex-direction: column;
-    gap: 10px;
+    gap: 12px;
   }
   .actions-grid {
     display: grid;
     grid-template-columns: 1fr 1fr;
-    gap: 10px;
-  }
-  .btn-solid {
-    display: flex;
-    align-items: center;
-    justify-content: center;
     gap: 12px;
-    min-height: 54px;
-    padding: 12px 24px;
-    border-radius: 999px;
-    background: var(--color-stromboli);
-    color: var(--color-rum-swizzle);
-    font-family: var(--font-display);
-    font-weight: 700;
-    font-size: 18px;
-    text-decoration: none;
-    transition: filter 250ms ease;
   }
-  .btn-solid:hover {
-    filter: brightness(1.08);
+  .actions .ds-pill {
+    width: 100%;
+    box-sizing: border-box;
+    gap: 10px;
+    padding-inline: 16px;
+    white-space: normal;
+    text-align: center;
   }
-  .btn-solid:active {
-    filter: brightness(0.97);
-  }
-  .btn-arrow {
-    font-weight: 400;
-  }
-  .pill-green {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    min-height: 48px;
-    padding: 10px 16px;
-    border-radius: 999px;
-    border: 1px solid rgba(47, 99, 87, 0.45);
-    color: var(--color-te-papa-green);
-    font-size: 15px;
-    text-decoration: none;
-    transition:
-      background 250ms ease,
-      color 250ms ease;
-  }
-  .pill-green:hover {
-    background: var(--color-stromboli);
-    color: var(--color-rum-swizzle);
+  .icon {
+    width: 20px;
+    height: 20px;
+    flex: none;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
   }
 
-  .white-card {
-    border-radius: 1.5rem;
-    background: var(--color-white);
-    box-shadow: 0 8px 60px rgba(31, 63, 55, 0.1);
-    padding: 26px 24px;
+  /* bio */
+  .bio {
     display: flex;
     flex-direction: column;
     gap: 14px;
   }
-  .card-label {
-    margin: 0;
-    font-size: 12px;
-    letter-spacing: 0.04em;
-    text-transform: uppercase;
-    color: var(--color-stromboli);
-  }
-  .bio-text {
-    margin: 0;
-    font-size: 15.5px;
-    line-height: 1.55;
-    color: var(--color-te-papa-green);
-    text-wrap: pretty;
-  }
-  .chips {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px;
-    margin-top: 4px;
-  }
-  .chips span {
-    display: inline-flex;
-    padding: 5px 14px;
-    border-radius: 999px;
-    border: 1px solid rgba(47, 99, 87, 0.35);
-    color: var(--color-stromboli);
-    font-size: 13px;
+  .tags {
+    margin-top: 6px;
+    padding-top: 16px;
+    border-top: 1px solid var(--rule);
   }
 
+  /* sign-off */
   .sign-off {
     display: flex;
     flex-direction: column;
-    align-items: center;
-    gap: 24px;
-    padding-top: 12px;
-    text-align: center;
+    align-items: flex-start;
+    gap: 12px;
+    padding-top: 8px;
   }
-  .sign-off-lockup {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 10px;
+  .sign-off .ds-rule {
+    align-self: stretch;
+    margin-bottom: 16px;
   }
-  .sign-off-lockup :global(.sign-off-leaf) {
-    width: 64px;
-  }
-  .sign-off-lockup p {
+  .sign-off p {
     margin: 0;
-    font-size: 16px;
+    font-size: 18px;
     line-height: 1.4;
-    color: var(--color-te-papa-green);
+    color: var(--ink);
   }
-  .sign-off-lockup a {
-    color: var(--color-stromboli);
-    font-size: 15px;
-    text-decoration: none;
+  .sign-off .ds-link {
+    font-size: 16px;
+    min-height: 44px;
+    display: inline-flex;
+    align-items: center;
   }
 </style>

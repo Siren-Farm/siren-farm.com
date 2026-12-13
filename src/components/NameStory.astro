@@ -1,15 +1,17 @@
 ---
-// The Tondela name story; green text open on the cream About page.
+// The Tondela name story: long reading, so it sits on cream, left-aligned.
+import Section from "./Section.astro";
+import SectionHead from "./SectionHead.astro";
 ---
 
-<section class='name-story'>
-  <div class='name-story-header'>
-    <h2>A name rooted in Tondela</h2>
-    <p>
-      Our name carries the memory of a local signal: foresight, courage, and
-      preparation at the exact moment they matter most.
-    </p>
-  </div>
+<Section theme='cream' id='name-story' labelledby='name-story-title'>
+  <SectionHead
+    id='name-story-title'
+    eyebrow='Our name'
+    title='A name rooted'
+    payoff='in Tondela.'
+    lead='Our name carries the memory of a local signal: foresight, courage, and preparation at the exact moment they matter most.'
+  />
   <div class='name-story-body'>
     <p>
       An old legend from the Serra do Caramulo tells of a woman who stood watch
@@ -21,60 +23,31 @@
       Her foresight turned the tide, and the settlement took her name: tom
       dela, her tone. Tondela.
     </p>
-    <p>
+    <p class='name-story-close'>
       That is what Siren is named for. Seeing it coming, and acting early.
     </p>
   </div>
-</section>
+</Section>
 
 <style>
-  .name-story {
-    position: relative;
-    z-index: 1;
-    max-width: 1080px;
-    margin: 0 auto;
-    padding: clamp(96px, 10vw, 168px) 24px 0;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: clamp(32px, 3.5vw, 52px);
-  }
-  .name-story-header {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    text-align: center;
-    gap: clamp(20px, 2vw, 28px);
-  }
-  .name-story-header h2 {
-    margin: 0;
-    font-size: clamp(36px, 3.2vw, 52px);
-    line-height: 1.1;
-    color: var(--color-stromboli);
-    text-wrap: pretty;
-  }
-  .name-story-header p {
-    margin: 0;
-    max-width: 30em;
-    font-size: clamp(17px, 1.45vw, 22px);
-    line-height: 1.5;
-    color: var(--color-stromboli);
-    text-wrap: pretty;
-  }
   .name-story-body {
+    max-width: 38em;
     display: flex;
     flex-direction: column;
     gap: clamp(16px, 1.6vw, 22px);
-    max-width: 38em;
-    font-size: clamp(16px, 1.3vw, 19px);
-    line-height: 1.6;
-    color: var(--color-te-papa-green);
-    /* centered like the rest of the page; a ragged left-aligned block
-       reads as off-balance inside this centered composition */
-    text-align: center;
   }
   .name-story-body p {
     margin: 0;
+    font-size: clamp(17px, 1.4vw, 19px);
+    line-height: 1.6;
+    color: var(--ink);
     text-wrap: pretty;
+  }
+  /* the line the story lands on: emphasis is colour, not weight */
+  .name-story-body .name-story-close {
+    font-family: var(--font-display);
+    font-size: clamp(22px, 2vw, 26px);
+    line-height: 1.3;
+    color: var(--accent);
   }
 </style>

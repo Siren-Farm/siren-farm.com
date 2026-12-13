@@ -1,5 +1,18 @@
 @import "tailwindcss";
 
+/* ──────────────────────────────────────────────────────────────────────
+   Siren design system (Dec 2026), web edition.
+   Source of truth: the "Siren" Design System artifact (tokens.json and
+   guidelines/3-web-and-product.md). Change the tokens there first, then here.
+
+   Rules this file enforces:
+   - three grounds only: forest-700, forest-900, cream-100 (set data-theme)
+   - one accent: gold-300 on green, bronze-700 on cream
+   - Funnel Display 400 for headlines and numbers, Funnel Sans 400 for the rest;
+     600/700 only in uppercase labels
+   - no shadows, glows, gradients or textures; depth is one tone step
+   ────────────────────────────────────────────────────────────────────── */
+
 @font-face {
   font-family: "Funnel Display Variable";
   font-style: normal;
@@ -27,43 +40,435 @@
 }
 
 @theme {
-  --color-woodsmoke: #181818;
-  --color-te-papa-green: #1f3f37;
-  --color-stromboli: #2f6357;
-  --color-aquamarine: #408777;
-  --color-saffron-mango: #eeba58;
-  --color-putty: #f0cf87;
-  --color-rum-swizzle: #f5f5e1;
-  --color-glass: rgba(255, 255, 255, 0.1);
+  /* primitives */
+  --color-forest-900: #1f3f37;
+  --color-forest-800: #234a3f;
+  --color-forest-750: #2a4d43;
+  --color-forest-700: #2b5245;
+  --color-forest-500: #4e7366;
+  --color-leaf-500: #4e8a73;
+  --color-sage-600: #5e7a70;
+  --color-sage-500: #6e8a80;
+  --color-sage-400: #7f9c91;
+  --color-sage-200: #b9cec5;
+  --color-gold-300: #f0cf87;
+  --color-gold-hover: #f5dca3;
+  --color-gold-pressed: #e6c06f;
+  --color-bronze-700: #8a5e0e;
+  --color-cream-100: #f5efe2;
+  --color-cream-50: #fbf8f1;
+  --color-sand-300: #e4dbc7;
+  --color-sand-400: #d9cdb3;
+  --color-plate: #ffffff;
 
-  --font-display: "Funnel Display Variable", sans-serif;
-  --font-sans: "Funnel Sans Variable", sans-serif;
+  --font-display: "Funnel Display Variable", "Funnel Display", "Helvetica Neue", Arial, sans-serif;
+  --font-sans: "Funnel Sans Variable", "Funnel Sans", "Helvetica Neue", Arial, sans-serif;
 
-  --text-xs: 1.25rem; /* 20/28 */
-  --text-xs--line-height: 1.75rem;
-  --text-sm: 1.75rem; /* 28/36 */
-  --text-sm--line-height: 2.25rem;
-  --text-base: 2rem; /* 32/40 */
-  --text-base--line-height: 2.5rem;
-  --text-lg: 2.25rem; /* 36/44 */
-  --text-lg--line-height: 2.75rem;
-  --text-xl: 3.5rem; /* 56/64 */
-  --text-xl--line-height: 4rem;
-  --text-2xl: 5.25rem; /* 84/92 */
-  --text-2xl--line-height: 5.75rem;
+  --radius-sm: 12px;
+  --radius-md: 20px;
+  --radius-lg: 24px;
+  --radius-pill: 999px;
+}
 
-  --siren-gradient: radial-gradient(
-    circle,
-    rgba(64, 135, 119, 1) 0%,
-    rgba(47, 99, 87, 0) 100%
-  );
+/* ── semantic tokens, per ground ─────────────────────────────────────── */
+:root,
+[data-theme="forest"] {
+  --ground: var(--color-forest-700);
+  --surface: var(--color-forest-900);
+  --surface-soft: var(--color-forest-800);
+  --card-border: var(--color-forest-900);
+  --rule: var(--color-forest-500);
+  --ink: var(--color-cream-100);
+  --ink-soft: var(--color-sage-200);
+  --ink-muted: var(--color-sage-400);
+  --accent: var(--color-gold-300);
+  --focus: var(--color-gold-300);
+}
+[data-theme="deep"] {
+  --ground: var(--color-forest-900);
+  --surface: var(--color-forest-750);
+  --surface-soft: var(--color-forest-750);
+  --card-border: var(--color-forest-750);
+  --rule: var(--color-forest-500);
+  --ink: var(--color-cream-100);
+  --ink-soft: var(--color-sage-200);
+  --ink-muted: var(--color-sage-400);
+  --accent: var(--color-gold-300);
+  --focus: var(--color-gold-300);
+}
+[data-theme="cream"] {
+  --ground: var(--color-cream-100);
+  --surface: var(--color-cream-50);
+  --surface-soft: var(--color-cream-50);
+  --card-border: var(--color-sand-300);
+  --rule: var(--color-sand-400);
+  --ink: var(--color-forest-900);
+  --ink-soft: var(--color-sage-600);
+  --ink-muted: var(--color-sage-500);
+  --accent: var(--color-bronze-700);
+  --focus: var(--color-forest-900);
+}
+:root {
+  --accent-fill: var(--color-gold-300);
+  --on-accent: var(--color-forest-900);
+  --feature: var(--color-forest-900);
+  --on-feature: var(--color-cream-100);
+  --on-feature-soft: var(--color-sage-200);
+  --feature-accent: var(--color-gold-300);
+  --data-1: var(--color-gold-300);
+  --data-2: var(--color-sage-200);
+  --data-3: var(--color-leaf-500);
+  --data-4: var(--color-sage-400);
+
+  /* web layout */
+  --content-max: 1200px;
+  --gutter: 24px;
+  --side: max(20px, 6.67vw);
+  --section-y: clamp(64px, 8vw, 112px);
+}
+[data-theme] {
+  background-color: var(--ground);
+  color: var(--ink);
 }
 
 img,
 svg {
   max-width: 100%;
 }
-
 svg {
   height: auto;
+}
+
+/* ── layout ──────────────────────────────────────────────────────────── */
+.ds-section {
+  position: relative;
+  padding-block: var(--section-y);
+}
+.ds-wrap {
+  width: min(var(--content-max), 100% - 2 * var(--side));
+  margin-inline: auto;
+}
+
+/* ── type roles (web scale, guidelines §Type scale) ──────────────────── */
+.ds-eyebrow {
+  margin: 0;
+  font-family: var(--font-sans);
+  font-weight: 600;
+  font-size: clamp(12px, 1vw, 13px);
+  line-height: 1.2;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+.ds-label {
+  margin: 0;
+  font-family: var(--font-sans);
+  font-weight: 600;
+  font-size: 13px;
+  line-height: 1.3;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+.ds-hero-title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: clamp(40px, 5.4vw, 72px);
+  line-height: 1.07;
+  color: var(--ink);
+  text-wrap: balance;
+}
+.ds-title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: clamp(30px, 3.6vw, 48px);
+  line-height: 1.12;
+  color: var(--ink);
+  text-wrap: balance;
+}
+.ds-eyebrow + .ds-title,
+.ds-eyebrow + .ds-hero-title {
+  margin-top: clamp(14px, 1.4vw, 20px);
+}
+.ds-accent {
+  color: var(--accent);
+}
+.ds-card-title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: clamp(22px, 2vw, 26px);
+  line-height: 1.2;
+  color: var(--ink);
+}
+.ds-lead {
+  margin: 0;
+  font-size: clamp(18px, 1.5vw, 20px);
+  line-height: 1.5;
+  color: var(--ink-soft);
+  max-width: 40em;
+  text-wrap: pretty;
+}
+.ds-title + .ds-lead,
+.ds-hero-title + .ds-lead {
+  margin-top: clamp(16px, 1.6vw, 24px);
+}
+.ds-body {
+  margin: 0;
+  font-size: clamp(16px, 1.3vw, 17px);
+  line-height: 1.55;
+  color: var(--ink-soft);
+  text-wrap: pretty;
+}
+.ds-small {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.45;
+  color: var(--ink-soft);
+}
+/* on cream, sage-600 (ink-soft) is for 18px and larger only: smaller copy
+   steps up to ink. Feature cards reset ink to cream, so this holds there too. */
+[data-theme="cream"] .ds-body,
+[data-theme="cream"] .ds-small,
+[data-theme="cream"] .ds-stat__note,
+[data-theme="cream"] .ds-source {
+  color: var(--ink);
+}
+.ds-card--feature .ds-body,
+.ds-card--feature .ds-small {
+  color: var(--ink-soft);
+}
+/* the section head: eyebrow, two-tone headline, lead; then 56px to content */
+.ds-head {
+  max-width: 52rem;
+  margin-bottom: clamp(36px, 4.4vw, 56px);
+}
+
+/* ── Card ────────────────────────────────────────────────────────────── */
+.ds-card {
+  background: var(--surface);
+  border: 2px solid var(--card-border);
+  border-radius: var(--radius-lg);
+  padding: clamp(24px, 2.8vw, 40px);
+  color: var(--ink);
+}
+.ds-card--soft {
+  background: var(--surface-soft);
+  border-color: var(--surface-soft);
+}
+.ds-card--selected {
+  border-color: var(--accent-fill);
+}
+.ds-card--gold {
+  background: var(--accent-fill);
+  border-color: var(--accent-fill);
+  --ink: var(--on-accent);
+  --ink-soft: var(--on-accent);
+  --accent: var(--on-accent);
+  --focus: var(--color-forest-900);
+}
+.ds-card--feature {
+  background: var(--feature);
+  border-color: var(--feature);
+  --ink: var(--on-feature);
+  --ink-soft: var(--on-feature-soft);
+  --ink-muted: var(--color-sage-400);
+  --accent: var(--feature-accent);
+  --rule: var(--color-forest-500);
+  --focus: var(--color-gold-300);
+}
+.ds-card .ds-card-title + * {
+  margin-top: 12px;
+}
+.ds-grid {
+  display: grid;
+  gap: var(--gutter);
+}
+.ds-grid--2 {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 32px;
+}
+.ds-grid--3 {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+.ds-grid--4 {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+@media (max-width: 1000px) {
+  .ds-grid--4 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 760px) {
+  .ds-grid--2,
+  .ds-grid--3 {
+    grid-template-columns: 1fr;
+    gap: var(--gutter);
+  }
+}
+@media (max-width: 600px) {
+  .ds-card {
+    border-radius: 16px;
+    padding: 24px;
+  }
+}
+
+/* ── Stat ────────────────────────────────────────────────────────────── */
+.ds-stat__value {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: clamp(44px, 5vw, 72px);
+  line-height: 1;
+  color: var(--accent);
+  text-wrap: balance;
+}
+.ds-stat--sm .ds-stat__value {
+  font-size: clamp(34px, 3.4vw, 48px);
+  line-height: 1.05;
+}
+.ds-stat__label {
+  margin: 12px 0 0;
+  font-size: clamp(16px, 1.3vw, 18px);
+  line-height: 1.45;
+  color: var(--ink);
+  text-wrap: pretty;
+}
+.ds-stat__note,
+.ds-source {
+  margin: 8px 0 0;
+  font-size: 14px;
+  line-height: 1.45;
+  color: var(--ink-soft);
+}
+@media (max-width: 480px) {
+  .ds-grid--4.ds-stats {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ── Pill (buttons) ──────────────────────────────────────────────────── */
+.ds-pills {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 16px;
+}
+.ds-pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  padding: 12px 26px;
+  border: 2px solid var(--accent);
+  border-radius: var(--radius-pill);
+  background: transparent;
+  font-family: var(--font-sans);
+  font-weight: 400;
+  font-size: 16px;
+  line-height: 1.2;
+  color: var(--ink);
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color 200ms ease-out;
+}
+.ds-pill:hover {
+  background: color-mix(in srgb, var(--accent) 12%, transparent);
+}
+.ds-pill--filled {
+  background: var(--accent-fill);
+  border-color: var(--accent-fill);
+  color: var(--on-accent);
+  font-weight: 600;
+}
+.ds-pill--filled:hover {
+  background: var(--color-gold-hover);
+  border-color: var(--color-gold-hover);
+}
+.ds-pill--filled:active {
+  background: var(--color-gold-pressed);
+  border-color: var(--color-gold-pressed);
+}
+
+/* ── links, rules ────────────────────────────────────────────────────── */
+.ds-link {
+  color: var(--accent);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+}
+.ds-link:hover {
+  text-decoration-thickness: 2px;
+}
+.ds-rule {
+  border: 0;
+  height: 1px;
+  margin: 0;
+  background: var(--rule);
+}
+.ds-rule--accent {
+  height: 2px;
+  background: var(--accent-fill);
+}
+
+/* ── Milestones / dated list ─────────────────────────────────────────── */
+.ds-milestones {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.ds-milestones li {
+  display: grid;
+  grid-template-columns: minmax(88px, 140px) 1fr;
+  gap: 16px;
+  align-items: baseline;
+  padding: 18px 0;
+  border-bottom: 1px solid var(--rule);
+  font-size: clamp(16px, 1.4vw, 18px);
+  line-height: 1.45;
+  color: var(--ink);
+}
+.ds-milestones li:last-child {
+  border-bottom: 0;
+}
+.ds-milestones b {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: clamp(20px, 1.8vw, 24px);
+  line-height: 1.1;
+  color: var(--accent);
+}
+
+/* ── Figure ──────────────────────────────────────────────────────────── */
+.ds-figure {
+  margin: 0;
+}
+.ds-figure img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: var(--radius-md);
+  object-fit: cover;
+}
+.ds-figure figcaption {
+  margin-top: 16px;
+  font-family: var(--font-display);
+  font-size: clamp(18px, 1.6vw, 22px);
+  line-height: 1.25;
+  color: var(--ink);
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
 }

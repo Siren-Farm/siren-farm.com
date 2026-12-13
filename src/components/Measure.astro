@@ -1,4 +1,7 @@
 ---
+import Section from "./Section.astro";
+import SectionHead from "./SectionHead.astro";
+
 // The five layers Siren records, joined on the same plant.
 const layers = [
   {
@@ -29,20 +32,19 @@ const layers = [
 ];
 ---
 
-<section class='measure' aria-labelledby='measure-title'>
-  <div class='measure-header'>
-    <h2 id='measure-title'>What we measure</h2>
-    <p>
-      Five layers, joined on the same plant season after season. We record
-      only what changes a decision, and any one layer on its own tells you
-      very little.
-    </p>
-  </div>
+<Section theme='cream' labelledby='measure-title'>
+  <SectionHead
+    id='measure-title'
+    eyebrow='What we measure'
+    title='Five layers,'
+    payoff='joined on the same plant.'
+    lead='Recorded season after season. We record only what changes a decision, and any one layer on its own tells you very little.'
+  />
 
   <ol class='measure-list'>
     {
       layers.map((layer, index) => (
-        <li class='measure-row'>
+        <li>
           <span class='measure-index' aria-hidden='true'>
             {String(index + 1).padStart(2, "0")}
           </span>
@@ -52,81 +54,49 @@ const layers = [
       ))
     }
   </ol>
-</section>
+</Section>
 
 <style>
-  .measure {
-    padding: clamp(96px, 10vw, 168px) 0 0;
-  }
-  .measure-header {
-    max-width: 52em;
-    margin: 0 auto;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    text-align: center;
-  }
-  .measure-header h2 {
-    margin: 0;
-    font-size: clamp(36px, 3.2vw, 52px);
-    line-height: 1.12;
-    color: var(--color-saffron-mango);
-  }
-  .measure-header p {
-    margin: clamp(10px, 1vw, 16px) 0 0;
-    max-width: 36em;
-    font-size: clamp(17px, 1.45vw, 22px);
-    line-height: 1.5;
-    color: var(--color-white);
-    text-wrap: pretty;
-  }
-
   .measure-list {
-    margin: clamp(36px, 4vw, 60px) 0 0;
+    margin: 0;
     padding: 0;
     list-style: none;
-    border-top: 1px solid rgba(240, 207, 135, 0.28);
+    border-top: 1px solid var(--rule);
   }
-  .measure-row {
+  .measure-list li {
     display: grid;
-    grid-template-columns: auto minmax(140px, 1.1fr) 3fr;
+    grid-template-columns: 48px minmax(140px, 1fr) 3fr;
     align-items: baseline;
-    gap: clamp(16px, 2.4vw, 40px);
-    padding: clamp(22px, 2.4vw, 34px) clamp(4px, 1vw, 14px);
-    border-bottom: 1px solid rgba(240, 207, 135, 0.28);
+    gap: var(--gutter);
+    padding: clamp(20px, 2.2vw, 28px) 0;
+    border-bottom: 1px solid var(--rule);
   }
   .measure-index {
     font-family: var(--font-display);
-    font-size: clamp(13px, 1.1vw, 16px);
-    color: var(--color-saffron-mango);
-    opacity: 0.75;
+    font-size: clamp(20px, 1.8vw, 24px);
+    color: var(--accent);
     font-variant-numeric: tabular-nums;
   }
-  .measure-row h3 {
+  .measure-list h3 {
     margin: 0;
-    font-size: clamp(24px, 2.3vw, 36px);
-    line-height: 1.15;
-    color: var(--color-putty);
+    font-size: clamp(22px, 2vw, 26px);
+    line-height: 1.2;
+    color: var(--ink);
   }
-  .measure-row p {
+  .measure-list p {
     margin: 0;
-    font-size: clamp(16px, 1.45vw, 20px);
-    line-height: 1.45;
-    color: var(--color-white);
+    font-size: clamp(16px, 1.3vw, 17px);
+    line-height: 1.55;
+    color: var(--ink);
     text-wrap: pretty;
   }
 
-  /* stack on tablet and below; three columns squeeze the prose too hard */
-  @media (max-width: 900px) {
-    .measure-row {
-      grid-template-columns: auto 1fr;
-      gap: 10px clamp(12px, 3vw, 20px);
-      align-items: start;
+  @media (max-width: 760px) {
+    .measure-list li {
+      grid-template-columns: 40px 1fr;
+      gap: 8px 16px;
     }
-    .measure-row h3 {
-      align-self: center;
-    }
-    .measure-row p {
+    .measure-list p {
       grid-column: 2;
     }
   }

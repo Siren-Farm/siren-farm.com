@@ -1,0 +1,26 @@
+---
+// How every section opens: eyebrow, two-tone headline, optional lead.
+// The headline's set-up is in `ink`, its payoff in `accent`:
+//   <SectionHead eyebrow="Why this works" title="Four things hold." payoff="For every crop." />
+interface Props {
+  eyebrow?: string;
+  title: string;
+  payoff?: string;
+  lead?: string;
+  id?: string;
+  level?: 1 | 2;
+  class?: string;
+}
+
+const { eyebrow, title, payoff, lead, id, level = 2, class: className } = Astro.props;
+const H = level === 1 ? "h1" : "h2";
+---
+
+<header class:list={["ds-head", className]}>
+  {eyebrow && <p class='ds-eyebrow'>{eyebrow}</p>}
+  <H id={id} class={level === 1 ? "ds-hero-title" : "ds-title"}>
+    {title}{payoff && <> <span class='ds-accent'>{payoff}</span></>}
+  </H>
+  {lead && <p class='ds-lead'>{lead}</p>}
+  <slot />
+</header>
