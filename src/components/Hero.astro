@@ -58,17 +58,12 @@ import { PLANTOLOGIST } from "../data/facts";
     object-position: center 60%;
     display: block;
   }
-  /* forest-900 wash: dark enough for cream and gold-300 everywhere text sits */
+  /* flat forest-900 wash, no gradient. At 85% even a white sky pixel stays
+     dark enough: cream text 6.3:1, gold-300 eyebrow 4.9:1 at worst */
   .hero-wash {
     position: absolute;
     inset: 0;
-    background: linear-gradient(
-      180deg,
-      rgba(31, 63, 55, 0.55) 0%,
-      rgba(31, 63, 55, 0.72) 45%,
-      rgba(31, 63, 55, 0.94) 75%,
-      #1f3f37 100%
-    );
+    background: color-mix(in srgb, var(--color-forest-900) 85%, transparent);
   }
   .hero-copy {
     position: relative;

@@ -2,7 +2,7 @@
 import { Image } from "astro:assets";
 import type { ImageMetadata } from "astro";
 
-import Logo from "./Logo.astro";
+import Lockup from "./Lockup.astro";
 
 // The slim, mobile-first business card behind the founders' QR codes.
 // A person, so it sits on cream (PersonCard pattern): round portrait, name
@@ -51,7 +51,11 @@ const email = "hi@siren-farm.com";
       <h1 class='name'>{name}</h1>
       <p class='ds-label'>{role} · Siren</p>
       <p class='location'>
-        <Logo size={24} decorative />
+        <!-- Lucide map-pin: outline, 2px stroke, in accent -->
+        <svg class='pin' viewBox='0 0 24 24' width='20' height='20' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true'>
+          <path d='M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0' />
+          <circle cx='12' cy='10' r='3' />
+        </svg>
         <span>Tondela, Portugal</span>
       </p>
     </div>
@@ -96,7 +100,7 @@ const email = "hi@siren-farm.com";
     <!-- sign-off, under the gold rule like the ContactRow -->
     <footer class='sign-off'>
       <hr class='ds-rule ds-rule--accent' />
-      <Logo size={56} decorative />
+      <Lockup />
       <p>With love, from Tondela</p>
       <a class='ds-link' href={`mailto:${email}`}>{email}</a>
     </footer>
@@ -142,6 +146,12 @@ const email = "hi@siren-farm.com";
   }
   .identity .ds-label {
     margin-top: 10px;
+  }
+  .location .pin {
+    flex: none;
+    width: 20px;
+    height: 20px;
+    color: var(--accent);
   }
   .location {
     display: flex;

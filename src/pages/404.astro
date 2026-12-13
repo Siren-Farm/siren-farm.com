@@ -2,7 +2,7 @@
 import Layout from "../layouts/Layout.astro";
 import Nav from "../components/Nav.astro";
 import Section from "../components/Section.astro";
-import Logo from "../components/Logo.astro";
+import Lockup from "../components/Lockup.astro";
 import Footer from "../components/Footer.astro";
 
 const routes = [
@@ -26,7 +26,7 @@ const routes = [
   <main id='main'>
     <Section theme='deep' labelledby='notfound-title'>
       <div class='notfound'>
-        <Logo size={96} class='notfound-mark' decorative />
+        <Lockup class='notfound-mark' />
         <p class='ds-eyebrow'>404 · Page not found</p>
         <h1 id='notfound-title' class='ds-hero-title'>
           This path <span class='ds-accent'>grew over.</span>
@@ -62,7 +62,6 @@ const routes = [
     text-align: center;
   }
   .notfound :global(.notfound-mark) {
-    display: block;
     margin-bottom: clamp(24px, 3vw, 36px);
   }
   .notfound .ds-eyebrow + .ds-hero-title {
